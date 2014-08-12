@@ -1,15 +1,15 @@
 # Release
 
-> zlib> nmake /f win32/Makefile.msc LOC="-DASMV -DASMINF -MT" OBJA="inffas32.obj match686.obj"
+> zlib> nmake /f win32/Makefile.msc LOC="-MT"
 
-> libcurl> nmake /f Makefile.vc9 ZLIB_PATH=../../zlib CFLAGSLIB="/DHTTP_ONLY /DCURL_DISABLE_NTLM /DUSE_IPV6" RTLIBCFG=static CFG=release-zlib
+> libcurl\winbuild> nmake /f Makefile.vc VC=12 WITH_ZLIB=static ENABLE_IPV6=yes MACHINE=x86 MODE=static RTLIBCFG=static CFG=release-zlib ENABLE_WINSSL=no ENABLE_SPNEGO=no ENABLE_SSPI=no DEBUG=no
 
 > libpng> nmake /f scripts/Makefile.vcwin32 CFLAGS="-nologo -DPNG_NO_MMX_CODE -MT -O2 -W3 -I..\zlib"
 
 # Debug
 
-> zlib> nmake /f win32/Makefile.msc LOC="-DASMV -DASMINF -MTd" OBJA="inffas32.obj match686.obj"
+> zlib> nmake /f win32/Makefile.msc LOC="-MTd"
 
-> libcurl> nmake /f Makefile.vc9 ZLIB_PATH=../../zlib CFLAGSLIB="/DHTTP_ONLY /DCURL_DISABLE_NTLM /DUSE_IPV6" RTLIBCFG=static CFG=debug-zlib
+> libcurl\winbuild> nmake /f Makefile.vc VC=10 WITH_ZLIB=static ENABLE_IPV6=yes MACHINE=x86 MODE=static RTLIBCFG=static CFG=release-zlib ENABLE_WINSSL=no ENABLE_SPNEGO=no ENABLE_SSPI=no DEBUG=yes
 
 > libpng> nmake /f scripts/Makefile.vcwin32 CFLAGS="-nologo -DPNG_NO_MMX_CODE -DDEBUG -MTd -W3 -I..\zlib /Zi"
