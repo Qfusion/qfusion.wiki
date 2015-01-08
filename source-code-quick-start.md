@@ -1,13 +1,13 @@
 Here is the source-code quickstart from the Warsow SDK.
 Author:Bart Meuris (KoFFiE), bart.meuris@gmail.com, version taken from SDK: 06/14/2012
 
-* 0. Introduction
+## 0. Introduction
 
 I started this document because when I joined the Warsow development team as a coder and started exploring the code, I had a hard time figuring out what part did what. This document will explore the major parts of the code, mostly while I'm exploring them too.
 
 This document is aimed at people with at least a basic knowledge of C concepts who are getting ready to explore the game source-code.  Most things said here will probably apply to other Quake 2 (and maybe 3) based games, since Warsow is based on Q-Fusion, which is based on the original Quake 2 engine.
 
-* 1. The basics
+## 1. The basics
 
 qfusion is a program built around 'frames'. First the program reads inputs, then it 'thinks', modifying the current gamestate, and then implements the current state.
 
@@ -15,7 +15,7 @@ This means, that there is 1 major loop handling all application logic. This call
 
 This may sound pretty abstract, but this is due to the fact that qfusion is a client AND a server with exactly the same source-code. This means that in the big lines, the same steps are taken for both the client and the server. Of course, once digging deeper into the code, things will start looking very different, since the server is the one who actually makes all decisions, sends state-changes and events to the client (or clients), who then alter their local state and implement it (as in: build the scene and render it).
 
-* 2. Main loop
+## 2. Main loop
 
 Since qfusion can be run on Windows, Linux - and MacOS-X, there are different platform-specific entry-points for each platform. They all do the same: first some some basic initialization, followed by
 running the state-machine loop, which looks like this: (semi-pseudo-code)
@@ -27,7 +27,7 @@ running the state-machine loop, which looks like this: (semi-pseudo-code)
 
 This loop never quits and is executed ever frame. The Qcommon_Frame function is a real function which can be found in the "qcommon/common.c" file. This is not a very interesting function on it's own, it does very little decisionmaking and just calls a bunch of different other functions in a certain order. These functions are more interesting, they actually do things. However, for most changes in the code you will have to dig a bit deeper, but knowing this can be usefull to understand the whole thing a bit better.
 
-* 3. The modules
+## 3. The modules
 
 Basically the game is organized in different modules, which are mostly organized in directories. This is the 'main' list of the directories with their short descriptions:
 
@@ -59,7 +59,7 @@ Currently the following platforms are available for warsow:
 
 There also is a mac platform, but at the moment of writing this, this is not being maintained.
 
-* 4. Naming conventions
+## 4. Naming conventions
 
 Due to the fact that C does not have namespaces, strict naming-conventions are used for non-static functions to avoid problems with name-collisions.
 
@@ -81,14 +81,14 @@ Platform specific files also have their platform as a prefix:
 
 Public functions of a certain library (except for the platform specific functions offcourse) use the same prefixes, but in capital. The "CL_NetFrame" function for example is part of the Client module. Function names are in camelcase (http://en.wikipedia.org/wiki/CamelCase).
 
-* 5. The client
+## 5. The client
 
 _needs to be filled_
 
-* 6. The server
+## 6. The server
 
 _needs to be filled_
 
-* 7. Entities
+## 7. Entities
 
 _needs to be filled_
