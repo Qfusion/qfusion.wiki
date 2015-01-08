@@ -59,6 +59,7 @@ void misc_custom_use( cEntity @ent, cEntity @other, cEntity @activator )
 ```
 
 ***
+
 **pain**: The entity has received damage. Notice that the damage is already applied to the entity, it's not pain's function mission to add the damage, but to add entity reactions to being damaged. As example, Warsow's func_door entities are activated not only by using, but also by their pain function (so they open when being shot).
 
 Example of "misc_custom" entity pain function:
@@ -70,6 +71,8 @@ void misc_custom_pain( cEntity @ent, cEntity @other, float kick, float damage )
 }
 ```
 
+***
+
 **die**: The entity has received damage enough to not have any remaining health. The game code will do nothing, if you want it to die, it must be handled by this function. As example, a brush entity can be made to explode in this function.
 
 Example of "misc_custom" entity die function:
@@ -80,6 +83,8 @@ void misc_custom_die( cEntity @ent, cEntity @inflicter, cEntity @attacker )
     // Apply the results of being killed
 }
 ```
+
+***
 
 **stop**: The entity has stopped moving.
 
