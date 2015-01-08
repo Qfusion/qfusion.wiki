@@ -160,9 +160,7 @@ PMFEAT_GHOSTMOVE
 
 Yes, zoom is a pmove feature. And what ghostmove does is allowing players to walk through other players. The rest are self explanatory.
 
-Now, we will make the other two classes move at different speeds instead of enabling or disabling movements. These are done with the cClient methods:
-
-    `cClient::setPMoveMaxSpeed( int speed )`, `cClient::setPMoveJumpSpeed( int speed )` and `cClient::setPMoveDashSpeed( int speed )`.
+Now, we will make the other two classes move at different speeds instead of enabling or disabling movements. These are done with the cClient methods: `cClient::setPMoveMaxSpeed( int speed )`, `cClient::setPMoveJumpSpeed( int speed )` and `cClient::setPMoveDashSpeed( int speed )`.
 
 
 Let's make the camper move very slow but jump very high, and the spammer move very fast. It's as simple as this:
