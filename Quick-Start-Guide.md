@@ -74,7 +74,7 @@ functions, initialization, wrappers, like startup, keyboard input,
 graphics initialization, filesystem access, network access, generic library
 functions, sound, ...
 
-Currently the following platforms are available for warsow:
+Currently the following platforms are available for qfusion:
 - win32      : The win32 (and win64) specific code
 - unix       : Linux/BSD/*nix X11 specific code
 - mac        : Mac OS-X specific code
@@ -88,21 +88,21 @@ used for non-static functions to avoid problems with name-collisions.
 Both the files and functions should have a module-specific prefix:
 - r_	: Render code (OpenGL)
 - cg_	: Client Game module
-- cl_     : Client module
-- g_      : Game module
-- ai_     : Artificial intelligence (bots) code
-- gs_     : Game Shared, code shared between the game and clientgame module.
-- irc_    : IRC Module
-- snd_    : Code for a sound module (qf or openal module)
-- ui_     : User interface code
-- tv_     : TV server code
-- tvm_    : TV game module code
+- cl_   : Client module
+- g_    : Game module
+- ai_   : Artificial intelligence (bots) code
+- gs_   : Game Shared, code shared between the game and clientgame module.
+- irc_  : IRC Module
+- snd_  : Code for a sound module (qf or openal module)
+- ui_   : User interface code
+- tv_   : TV server code
+- tvm_  : TV game module code
 
 Platform specific files also have their platform as a prefix:
-- win_    : Windows
-- unix_   : *nix/Linux/BSD
-- mac_    : Mac OS-X
-- sdl_    : SDL
+- win_  : Windows
+- unix_ : *nix/Linux/BSD
+- mac_  : Mac OS-X
+- sdl_  : SDL
 
 Public functions of a certain library (except for the platform specific
 functions of course) use the same prefixes, but in capital. The "CL_NetFrame"
