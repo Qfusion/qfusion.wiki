@@ -23,7 +23,8 @@ git pull
 cd source && make
 ```
 
-You may also remove gdebi from your system if you don't need it:
+## 1.4. Cleanup
+You may also want to remove gdebi from your system:
 ```
 sudo apt-get remove gdebi-core
 ```
