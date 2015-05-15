@@ -8,7 +8,7 @@ FILE=`mktemp`; wget "https://github.com/Warsow/qfusion/raw/master/debian/qfusion
 
 ## 1.2. Clone git repository and generate the Makefile using CMake
 ```
-git clone git@github.com:Warsow/qfusion.git
+git clone https://github.com/Warsow/qfusion.git
 cd qfusion/source && cmake .
 ```
 
