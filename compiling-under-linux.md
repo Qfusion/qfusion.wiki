@@ -46,5 +46,27 @@ Now you can use following commands to swap between gcc 4.6 and 4.7 as needed:
 sudo update-alternatives --config gcc
 sudo update-alternatives --config g++
 ```
+# 2. Compiling on Debian 8
+
+## 2.1. Install dependencies
+```
+sudo apt-get install git gdebi-core
+FILE=`mktemp`; wget "https://github.com/Warsow/qfusion/raw/master/debian/qfusion-dev_0.2_all.deb" -qO $FILE && sudo gdebi $FILE; rm $FILE
+```
+
+## 2.2. Clone git repository
+```
+git clone git@github.com:Warsow/qfusion.git
+```
+
+## 2.3. Run cmake
+```
+cd qfusion/source && cmake .
+```
+
+## 2.4. Run make
+```
+make
+```
 
 Select 4.6 for compiling qfusion.
