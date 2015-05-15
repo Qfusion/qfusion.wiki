@@ -22,3 +22,8 @@ Once you have the git repository cloned and setup, you don't need to repeat step
 git pull
 cd source && make
 ```
+
+You may also remove gdebi from your system if you don't need it:
+```
+sudo apt-get remove gdebi-core
+```
