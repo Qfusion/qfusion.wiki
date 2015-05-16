@@ -37,7 +37,8 @@ FROM 32bit/debian:jessie
 MAINTAINER Victor Luchits <vluchits@gmail.com>
 WORKDIR /root
 RUN apt-get update && apt-get install -y \
-    git
+    git \
+    mingw-w64
 RUN git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i686-mingw.cmake -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 .
