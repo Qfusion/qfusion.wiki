@@ -8,9 +8,10 @@ MAINTAINER Victor Luchits <vluchits@gmail.com>
 COPY qfusion-dev_0.2_all.deb /opt/
 RUN apt-get update && apt-get install -y \
     gdebi-core \
-    git && \
+    git \
+    sudo && \
     gdebi -n /opt/qfusion-dev_0.2_all.deb
-RUN sudo useradd -r -m buildbot
+RUN useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
@@ -25,9 +26,10 @@ MAINTAINER Victor Luchits <vluchits@gmail.com>
 COPY qfusion-dev_0.2_all.deb /opt/
 RUN apt-get update && apt-get install -y \
     gdebi-core \
-    git && \
+    git \
+    sudo && \
     gdebi -n /opt/qfusion-dev_0.2_all.deb
-RUN sudo useradd -r -m buildbot
+RUN useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
@@ -42,8 +44,9 @@ MAINTAINER Victor Luchits <vluchits@gmail.com>
 RUN apt-get update && apt-get install -y \
     cmake \
     git \
-    mingw-w64
-RUN sudo useradd -r -m buildbot
+    mingw-w64 \
+    sudo
+RUN useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
@@ -58,8 +61,9 @@ MAINTAINER Victor Luchits <vluchits@gmail.com>
 RUN apt-get update && apt-get install -y \
     cmake \
     git \
-    mingw-w64
-RUN sudo useradd -r -m buildbot
+    mingw-w64 \
+    sudo
+RUN useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
