@@ -30,3 +30,15 @@ RUN git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i386-linux-gnu.cmake .
 ```
+
+## 4. debian8:win32-i386 Dockerfile
+```
+FROM 32bit/debian:jessie
+MAINTAINER Victor Luchits <vluchits@gmail.com>
+WORKDIR /root
+RUN apt-get update && apt-get install -y \
+    git
+RUN git clone https://github.com/Warsow/qfusion.git && \
+    cd qfusion/source && \
+    cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i686-mingw.cmake -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 .
+```
