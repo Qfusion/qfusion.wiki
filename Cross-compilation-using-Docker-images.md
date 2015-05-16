@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y \
 RUN sudo useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
-RUN git clone https://github.com/Warsow/qfusion.git && \
+RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake .
 ```
@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y \
 RUN sudo useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
-RUN git clone https://github.com/Warsow/qfusion.git && \
+RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i386-linux-gnu.cmake .
 ```
@@ -46,7 +46,7 @@ RUN apt-get update && apt-get install -y \
 RUN sudo useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
-RUN git clone https://github.com/Warsow/qfusion.git && \
+RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i686-mingw.cmake -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 .
 ```
@@ -62,7 +62,7 @@ RUN apt-get update && apt-get install -y \
 RUN sudo useradd -r -m buildbot
 WORKDIR /home/buildbot
 VOLUME /home/buildbot/tar_gz
-RUN git clone https://github.com/Warsow/qfusion.git && \
+RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/x64_64-mingw.cmake .
 ```
