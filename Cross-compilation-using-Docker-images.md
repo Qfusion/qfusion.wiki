@@ -37,6 +37,7 @@ FROM 32bit/debian:jessie
 MAINTAINER Victor Luchits <vluchits@gmail.com>
 WORKDIR /root
 RUN apt-get update && apt-get install -y \
+    cmake \
     git \
     mingw-w64
 RUN git clone https://github.com/Warsow/qfusion.git && \
