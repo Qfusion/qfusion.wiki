@@ -9,7 +9,7 @@ sudo groupadd -g 1066 buildbot
 sudo useradd -u 1066 -g 1066 -r -m buildbot
 ```
 
-Add your unix user to the docker group:
+Add your unix user to the docker group (you may need to relogin afterwards):
 
 ```
 sudo usermod -G docker -a <username>
