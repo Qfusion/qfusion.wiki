@@ -1,10 +1,20 @@
 ## 1. Prerequisites
 1. [Install docker](https://docs.docker.com/installation/ubuntulinux/)
-2. Add your user to the [docker group](https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group)
+2. Add your unix user to the [docker group](https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group)
 3. Create unix user for our buildbot on the host machine:
 ```
 sudo groupadd -g 1066 buildbot
 sudo useradd -u 1066 -g 1066 -r -m buildbot
+```
+4. Add your unix user to the docker group:
+```
+sudo usermod -G docker -a <username>
+```
+4. Create an output directory for the buildbot. This directory can be anywhere as long as its writable by unix user or group 1066.
+```
+mkdir -p $HOME/qfusion/builds
+chown :buildbot $HOME/qfusion/builds
+chmod 0775 $HOME/qfusion/builds
 ```
 
 ## 2. debian8 Dockerfile
