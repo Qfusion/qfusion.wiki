@@ -25,6 +25,8 @@ chmod 0775 $HOME/qfusion/builds
 
 ## 2. Creating Docker images
 
+The following commands are supposed to be run in qfusion git repository root.
+
 x86_64
 ```
 cd docker/x86_64
