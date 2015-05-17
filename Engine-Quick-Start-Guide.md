@@ -25,7 +25,7 @@ local state and implement it (as in: build the scene and render it).
 
 ## Main loop
 
-Since qfusion can be run on Windows, Linux - and has some basic MacOS-X
+Since Qfusion can be run on Windows, Linux, Android and has some basic Mac OS X
 support, there are different platform-specific entry-points for each platform.
 They all do the same: first some basic initialization, followed by
 running the state-machine loop, which looks like this: (semi-pseudo-code)
@@ -75,10 +75,10 @@ graphics initialization, filesystem access, network access, generic library
 functions, sound, ...
 
 Currently the following platforms are available for qfusion:
-- win32      : The win32 (and win64) specific code
-- unix       : Linux/BSD/*nix X11 specific code
-- mac        : Mac OS-X specific code
-- android    : Android specific code
+- win32      : Windows
+- unix       : Linux/BSD/*nix X11
+- mac        : Mac OS X
+- android    : Android
 - sdl        : Cross-platform SDL backend
 
 ## Naming conventions
@@ -99,12 +99,7 @@ Both the files and functions should have a module-specific prefix:
 - tv_   : TV server code
 - tvm_  : TV game module code
 
-Platform specific files also have their platform as a prefix:
-- win_     : Windows
-- unix_    : *nix/Linux/BSD
-- mac_     : Mac OS-X
-- android_ : Android
-- sdl_     : SDL
+Platform specific files also have their platform as a prefix.
 
 Public functions of a certain library (except for the platform specific
 functions of course) use the same prefixes, but in capital. The "CL_NetFrame"
