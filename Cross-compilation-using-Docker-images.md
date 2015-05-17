@@ -32,24 +32,28 @@ The following commands are supposed to be run in qfusion git repository root.
 x86_64
 ```
 cd docker/x86_64
+cp -f ../../qfusion-dev_0.2_all.deb .
 docker build -t warsow/qfusion-x86_64:v02 .
 ```
 
 x86
 ```
 cd docker/x86
+cp -f ../../qfusion-dev_0.2_all.deb .
 docker build -t warsow/qfusion-x86:v02 .
 ```
 
 win32_x86_64
 ```
 cd docker/win32_x86_64
+cp -f ../../qfusion-dev_0.2_all.deb .
 docker build -t warsow/qfusion-win32_x86_64:v02 .
 ```
 
 win32_x86
 ```
 cd docker/win32_x86
+cp -f ../../qfusion-dev_0.2_all.deb .
 docker build -t warsow/qfusion-win32_x86:v02 .
 ```
 
