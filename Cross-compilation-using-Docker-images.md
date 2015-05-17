@@ -3,6 +3,8 @@
 
 Add your unix user to the [docker group](https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group)
 
+Clone qfusion git repository
+
 Create unix user for our buildbot on the host machine:
 ```
 sudo groupadd -g 1066 buildbot
