@@ -3,8 +3,8 @@
 2. Add your user to the [docker group](https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group)
 3. Create unix user for our buildbot on the host machine:
 ```
-groupadd -g 1066 buildbot
-useradd -u 1066 -g 1066 -r -m buildbot
+sudo groupadd -g 1066 buildbot
+sudo useradd -u 1066 -g 1066 -r -m buildbot
 ```
 
 ## 2. debian8 Dockerfile
