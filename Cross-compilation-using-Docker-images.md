@@ -51,7 +51,24 @@ cd docker/win32_x86
 build -t warsow/qfusion-win32_x86:v02 .
 ```
 
-## 6. command
+## 3. Compilation
+
+x86_64
 ```
-docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-arch /bin/bash -c "make && make tar_gz"
+docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-x86_64 /bin/bash -c "make && make tar_gz"
+```
+
+x86
+```
+docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-x86 /bin/bash -c "make && make tar_gz"
+```
+
+win32_x86_64
+```
+docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-win32_x86_64 /bin/bash -c "make && make tar_gz"
+```
+
+win32_x86
+```
+docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-win32_x86 /bin/bash -c "make && make tar_gz"
 ```
