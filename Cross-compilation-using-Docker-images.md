@@ -10,7 +10,7 @@ sudo useradd -u 1066 -g 1066 -r -m buildbot
 ```
 sudo usermod -G docker -a <username>
 ```
-4. Create an output directory for the buildbot. This directory can be anywhere as long as its writable by unix user or group 1066.
+5. Create an output directory for the buildbot. This directory can be anywhere as long as its writable by unix user or group 1066.
 ```
 mkdir -p $HOME/qfusion/builds
 chown :buildbot $HOME/qfusion/builds
