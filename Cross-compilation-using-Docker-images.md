@@ -33,13 +33,12 @@ RUN apt-get update && apt-get install -y \
     git \
     sudo && \
     gdebi -n /opt/qfusion-dev_0.2_all.deb
-RUN useradd -r -m buildbot
-WORKDIR /home/buildbot
+RUN groupadd -g 1066 buildbot && useradd -u 1066 -g 1066 -r -m buildbot
 VOLUME /home/buildbot/tar_gz
+USER buildbot
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DQFUSION_TAR_GZ_OUTPUT_DIRECTORY=/home/buildbot/tar_gz .
-USER buildbot
 ```
 
 ## 3. debian8:i386 Dockerfile
@@ -52,13 +51,12 @@ RUN apt-get update && apt-get install -y \
     git \
     sudo && \
     gdebi -n /opt/qfusion-dev_0.2_all.deb
-RUN useradd -r -m buildbot
-WORKDIR /home/buildbot
+RUN groupadd -g 1066 buildbot && useradd -u 1066 -g 1066 -r -m buildbot
 VOLUME /home/buildbot/tar_gz
+USER buildbot
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i386-linux-gnu.cmake -DQFUSION_TAR_GZ_OUTPUT_DIRECTORY=/home/buildbot/tar_gz .
-USER buildbot
 ```
 
 ## 4. debian8:win32-x86 Dockerfile
@@ -70,13 +68,12 @@ RUN apt-get update && apt-get install -y \
     git \
     mingw-w64 \
     sudo
-RUN useradd -r -m buildbot
-WORKDIR /home/buildbot
+RUN groupadd -g 1066 buildbot && useradd -u 1066 -g 1066 -r -m buildbot
 VOLUME /home/buildbot/tar_gz
+USER buildbot
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/i686-mingw.cmake -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 -DQFUSION_TAR_GZ_OUTPUT_DIRECTORY=/home/buildbot/tar_gz .
-USER buildbot
 ```
 
 ## 5. debian8:win32-x86_64 Dockerfile
@@ -88,16 +85,15 @@ RUN apt-get update && apt-get install -y \
     git \
     mingw-w64 \
     sudo
-RUN useradd -r -m buildbot
-WORKDIR /home/buildbot
+RUN groupadd -g 1066 buildbot && useradd -u 1066 -g 1066 -r -m buildbot
 VOLUME /home/buildbot/tar_gz
+USER buildbot
 RUN sudo -u buildbot git clone https://github.com/Warsow/qfusion.git && \
     cd qfusion/source && \
     cmake -DCMAKE_TOOLCHAIN_FILE=cmake/x64_64-mingw.cmake -DQFUSION_TAR_GZ_OUTPUT_DIRECTORY=/home/buildbot/tar_gz .
-USER buildbot
 ```
 
 ## 6. command
 ```
-docker run -i -t -w /home/buildbot/qfusion/source warsow/qfusion-arch /bin/bash -c "make && make tar_gz"
+docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-arch /bin/bash -c "make && make tar_gz"
 ```
