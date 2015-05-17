@@ -78,6 +78,7 @@ Currently the following platforms are available for qfusion:
 - win32      : The win32 (and win64) specific code
 - unix       : Linux/BSD/*nix X11 specific code
 - mac        : Mac OS-X specific code
+- android    : Android specific code
 - sdl        : Cross-platform SDL backend
 
 ## Naming conventions
@@ -99,10 +100,11 @@ Both the files and functions should have a module-specific prefix:
 - tvm_  : TV game module code
 
 Platform specific files also have their platform as a prefix:
-- win_  : Windows
-- unix_ : *nix/Linux/BSD
-- mac_  : Mac OS-X
-- sdl_  : SDL
+- win_     : Windows
+- unix_    : *nix/Linux/BSD
+- mac_     : Mac OS-X
+- android_ : Android
+- sdl_     : SDL
 
 Public functions of a certain library (except for the platform specific
 functions of course) use the same prefixes, but in capital. The "CL_NetFrame"
