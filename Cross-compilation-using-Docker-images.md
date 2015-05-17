@@ -11,10 +11,10 @@ sudo groupadd -g 1066 buildbot
 sudo useradd -u 1066 -g 1066 -r -m buildbot
 ```
 
-Add your unix user to the docker group (you may need to relogin afterwards):
+Add your unix user to the buildbot group (you may need to relogin afterwards):
 
 ```
-sudo usermod -G docker -a <username>
+sudo usermod -G buildbot -a <username>
 ```
 
 Create an output directory for the buildbot. This directory can be anywhere as long as its writable by unix user or group 1066.
