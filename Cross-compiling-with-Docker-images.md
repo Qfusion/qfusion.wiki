@@ -59,20 +59,20 @@ docker build -t warsow/qfusion-win32_x86:v02 .
 
 x86_64
 ```
-docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-x86_64:v02 /bin/bash -c "git pull && make && make tar_gz"
+docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-x86_64:v02 /bin/bash -c "git pull && make && make tar_gz"
 ```
 
 x86
 ```
-docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-x86:v02 /bin/bash -c "git pull && make && make tar_gz"
+docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-x86:v02 /bin/bash -c "git pull && make && make tar_gz"
 ```
 
 win32_x86_64
 ```
-docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-win32_x86_64:v02 /bin/bash -c "git pull && make && make tar_gz"
+docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-win32_x86_64:v02 /bin/bash -c "git pull && make && make tar_gz"
 ```
 
 win32_x86
 ```
-docker run -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-win32_x86:v02 /bin/bash -c "git pull && make && make tar_gz"
+docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz -w /home/buildbot/qfusion/source warsow/qfusion-win32_x86:v02 /bin/bash -c "git pull && make && make tar_gz"
 ```
