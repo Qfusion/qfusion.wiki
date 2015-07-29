@@ -15,7 +15,7 @@ Recent versions of Visual Studio produce binaries that are incompatible with Win
 
 After generating the project files, open the destination folder, and in a code editor, search for `<PlatformToolset>` tag in all `*.vcxproj` files. Append `_xp` to the value of the XML elements. So, for example, for VS2013, `<PlatformToolset>v120</PlatformToolset>` should become `<PlatformToolset>v120_xp</PlatformToolset>`.
 
-# Building
+# Build the binaries
 Open `qfusion.sln` in the destination folder in Visual Studio, select the configuration (Debug or Release) and press F7 to build.
 
 After building, you can get the binaries in the `build` folder in `source`.
