@@ -1,5 +1,5 @@
 # Install the tools
-On Windows, the recommended tool for compiling Qfusion is [Microsoft Visual Studio](https://visualstudio.com/en-us/products/visual-studio-express-vs.aspx). All editions including Express can be used to build the engine. The officially supported version is 2013.
+On Windows, the recommended tool for compiling Qfusion is [Microsoft Visual Studio](https://visualstudio.com/en-us/products/visual-studio-express-vs.aspx). Visual Studio 2013 is officially supported version, and precompiled library files for it are available in the repository. Express version is supported.
 
 If you're using Visual Studio 2015, make sure you have checked "Windows XP Support for C++" when installing the IDE.
 
