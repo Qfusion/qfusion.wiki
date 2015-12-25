@@ -14,7 +14,7 @@ qfusion doesn't use specific bone names for things, but "tags" bones as tagmasks
 
 You can perfectly call "Bip01 R Hand" absolutely anything as long as you show it in the animation.cfg file.
 ## 2.2. Textures
-Playermodel textures usually are 512 x 512 or 1024x1024 etc. and there are usually 3 textures on each model, head, torso, and legs. There are also diffuse, norm, and colorpass, including another colorpass for fullbright. Specmaps are not used in Warsow but supported in general. A colorpass is a texture overlayed onto the model that tells what parts will be colors when you choose your team colors and player colors. Colorpasses have alpha channels, and everything painted white gets full color, while grey to black are less and less colorful.
+Playermodel textures usually are 512 x 512 or 1024x1024 etc. and there are usually 3 textures on each model, head, torso, and legs. There are also diffuse, norm, gloss/specmap and colorpass/mask. A colorpass is a texture overlayed onto the model that tells what parts will be colors when you choose your team colors and player colors. Colorpasses have alpha channels, and everything painted white gets full color, while grey to black are less and less colorful.
 
 For example:
 *padpork_head.tga
@@ -28,5 +28,7 @@ and:
 
 Padpork doesn't have a colorpass texture on his head because his head stays pink when not fullbright (fb).
 
+Note that many textures in the game have been converted to .ktx a special OpenGL compressed texture format similar to .dds. The engine will look first for these and if none are found will fall back on uncompressed .tga.
+
 ## 2.3.: Animations
-Animations are 1 big animation. Frames are specified for each animation from a text file. _This seems to be the same IQM implementation as in Xonotic, although separated animation only .iqm like in the Cube2 game Red Eclipse might work too_ [Here](http://www.warsow.net/forum/thread/15169/1) are also some details on the animation blending.
+Animations are 1 big animation. Frames are specified for each animation from a text file (animation.cfg). A partially outdated (from before .iqm was used) file definition can be found [here](https://github.com/hettoo/warsow/blob/master/docs/Skeletal_models_doc.rtf)  _This seems to be the same IQM implementation as in Xonotic, although separated animation only .iqm like in the Cube2 game Red Eclipse might work too_ [Here](http://www.warsow.net/forum/thread/15169/1) are also some details on the animation blending.
