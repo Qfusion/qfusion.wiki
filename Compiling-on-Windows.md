@@ -3,7 +3,7 @@ On Windows, the recommended tool for compiling Qfusion is [Microsoft Visual Stud
 
 If you're using Visual Studio 2015, make sure you have checked "Windows XP Support for C++" when installing the IDE.
 
-Once you have installed Visual Studio, you need to install [CMake](http://cmake.org).
+Once you have installed Visual Studio, you need to install [CMake 3.3.2] (https://cmake.org/files/v3.3/cmake-3.3.2-win32-x86.exe). Newer version may not work at all.
 
 # Generate the project
 In CMake GUI, set the source code folder to the `source` folder in the repository, and the destination to an empty folder.
