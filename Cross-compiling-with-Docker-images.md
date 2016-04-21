@@ -29,44 +29,44 @@ chmod 0775 $HOME/qfusion/builds
 
 The following commands are supposed to be run in qfusion git repository root.
 
-x86_64
+Linux x86_64
 ```
 docker build -t warsow/qfusion-x86_64:latest -f docker/x86_64/Dockerfile .
 ```
 
-x86
+Linux x86
 ```
 docker build -t warsow/qfusion-x86:latest -f docker/x86/Dockerfile .
 ```
 
-win32_x86_64
+Windows x86_64
 ```
 docker build -t warsow/qfusion-win32_x86_64:latest -f docker/win32_x86_64/Dockerfile .
 ```
 
-win32_x86
+Windows x86
 ```
 docker build -t warsow/qfusion-win32_x86:latest -f docker/win32_x86/Dockerfile .
 ```
 
 ## 3. Compilation
 
-x86_64
+Linux x86_64
 ```
 docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-x86_64:latest /bin/bash -c "make && make tar_gz"
 ```
 
-x86
+Linux x86
 ```
 docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-x86:latest /bin/bash -c "make && make tar_gz"
 ```
 
-win32_x86_64
+Windows x86_64
 ```
 docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-win32_x86_64:latest /bin/bash -c "make && make tar_gz"
 ```
 
-win32_x86
+Windows x86
 ```
 docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-win32_x86:latest /bin/bash -c "make && make tar_gz"
 ```
