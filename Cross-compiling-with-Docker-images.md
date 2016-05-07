@@ -1,23 +1,26 @@
 ## 1. Prerequisites
 [Install docker](https://docs.docker.com/installation/ubuntulinux/)
 
-Add your unix user to the [docker group](https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group)
+Add your Unix user to the [docker group](https://docs.docker.com/installation/ubuntulinux/#create-a-docker-group)
 
 Clone qfusion git repository
+```
+git clone https://github.com/Picmip/qfusion.git
+```
 
-Create unix user for our buildbot on the host machine:
+Create Unix user for our buildbot on the host machine:
 ```
 sudo groupadd -g 1066 buildbot
 sudo useradd -u 1066 -g 1066 -r -m buildbot
 ```
 
-Add your unix user to the buildbot group (you may need to relogin afterwards):
+Add your Unix user to the buildbot group (you may need to re-login afterwards):
 
 ```
 sudo usermod -G buildbot -a <username>
 ```
 
-Create an output directory for the buildbot. This directory can be anywhere as long as its writable by unix user or group 1066.
+Create an output directory for the buildbot. This directory can be anywhere as long as its writable by Unix user or group 1066.
 
 ```
 mkdir -p $HOME/qfusion/builds
@@ -31,22 +34,22 @@ The following commands are supposed to be run in qfusion git repository root.
 
 Linux x86_64
 ```
-docker build -t warsow/qfusion-x86_64:latest -f docker/x86_64/Dockerfile .
+docker build -t warsow/qfusion-x86_64:latest -f platforms/docker/x86_64/Dockerfile .
 ```
 
 Linux x86
 ```
-docker build -t warsow/qfusion-x86:latest -f docker/x86/Dockerfile .
+docker build -t warsow/qfusion-x86:latest -f platforms/docker/x86/Dockerfile .
 ```
 
 Windows x86_64
 ```
-docker build -t warsow/qfusion-win32_x86_64:latest -f docker/win32_x86_64/Dockerfile .
+docker build -t warsow/qfusion-win32_x86_64:latest -f platforms/docker/win32_x86_64/Dockerfile .
 ```
 
 Windows x86
 ```
-docker build -t warsow/qfusion-win32_x86:latest -f docker/win32_x86/Dockerfile .
+docker build -t warsow/qfusion-win32_x86:latest -f platforms/docker/win32_x86/Dockerfile .
 ```
 
 ## 3. Compilation
