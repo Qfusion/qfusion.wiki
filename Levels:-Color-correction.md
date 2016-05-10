@@ -1,4 +1,4 @@
-You can use *color correction* (also known as *color grading*) to set the proper mood of your levels. Color correction is applied to the image the player sees on the screen.
+You can use **color correction** (also known as **color grading**) to set the proper mood of your levels. Color correction is applied to the image the player sees on the screen.
 
 Qfusion uses color lookup textures, allowing you to enhance the image slightly or to change the colors completely.
 
