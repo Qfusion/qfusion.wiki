@@ -7,7 +7,9 @@ You can use any image editor to create the lookup textures. The process of makin
 1. Take a screenshot of your level.
 2. Open the screenshot in an image editor.
 3. Paste this neutral lookup texture onto the screenshot and merge the two so modifications are applied to both the screenshot and this lookup texture.
+
 ![Neutral color LUT](http://i.imgur.com/9ggm4XL.png)
+
 4. Apply your adjustments to the image.
 5. Crop the lookup texture, which should be sized exactly 16x256, from the image and save it in `gfx/correction/` in the game directory in .tga format.
 
