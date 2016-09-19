@@ -22,6 +22,7 @@ make
 Once you have the git repository cloned and setup, you don't need to repeat steps 1.1 and 1.2. To keep your binaries updated, run the following commands (assuming you're in the root directory of the cloned repository):
 ```
 git pull
+git submodule update --recursive
 cd source && make
 ```
 
