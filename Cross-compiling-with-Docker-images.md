@@ -6,6 +6,7 @@ Add your Unix user to the [docker group](https://docs.docker.com/installation/ub
 Clone qfusion git repository
 ```
 git clone https://github.com/Picmip/qfusion.git
+git submodule update --init --recursive
 ```
 
 Create Unix user for our buildbot on the host machine:
