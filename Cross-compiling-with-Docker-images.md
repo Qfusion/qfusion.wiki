@@ -6,6 +6,7 @@ Add your Unix user to the [docker group](https://docs.docker.com/installation/ub
 Clone qfusion git repository
 ```
 git clone https://github.com/Picmip/qfusion.git
+cd qfusion
 git submodule update --init --recursive
 ```
 
