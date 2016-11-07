@@ -34,7 +34,7 @@ Note that many textures in the game have been converted to .ktx a special OpenGL
 Animations are 1 big animation. Frames are specified for each animation from a text file (animation.cfg). A partially outdated (from before .iqm was used) file definition can be found [here](https://github.com/hettoo/warsow/blob/master/docs/Skeletal_models_doc.rtf). 
 
 ### General details
-There is a root bone from where the upper animation is played. [https://github.com/Qfusion/qfusion/blob/master/source/cgame/cg_pmodels.cpp#L1222](The code works works) basically like this:
+There is a root bone from where the upper animation is played. [The code works works](https://github.com/Qfusion/qfusion/blob/master/source/cgame/cg_pmodels.cpp#L1222) basically like this:
 - It gets the bones for the main animation (run, walk, etc).
 - It gets the bones for the upper animation (shoot, pain, etc).
 - Mixes them in one new bunch of bones picking depending on the root bone.
