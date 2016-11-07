@@ -31,4 +31,14 @@ Padpork doesn't have a colorpass texture on his head because his head stays pink
 Note that many textures in the game have been converted to .ktx a special OpenGL compressed texture format similar to .dds. The engine will look first for these and if none are found will fall back on uncompressed .tga.
 
 ## 2.3.: Animations
-Animations are 1 big animation. Frames are specified for each animation from a text file (animation.cfg). A partially outdated (from before .iqm was used) file definition can be found [here](https://github.com/hettoo/warsow/blob/master/docs/Skeletal_models_doc.rtf). [Here](http://www.warsow.net/forum/thread/15169/1) are also some general details on the animation blending.
+Animations are 1 big animation. Frames are specified for each animation from a text file (animation.cfg). A partially outdated (from before .iqm was used) file definition can be found [here](https://github.com/hettoo/warsow/blob/master/docs/Skeletal_models_doc.rtf). 
+
+### General details
+There is a root bone from where the upper animation is played. [https://github.com/Qfusion/qfusion/blob/master/source/cgame/cg_pmodels.cpp#L1222](The code works works) basically like this:
+- It gets the bones for the main animation (run, walk, etc).
+- It gets the bones for the upper animation (shoot, pain, etc).
+- Mixes them in one new bunch of bones picking depending on the root bone.
+- (it could add here another frames to be blended for animation transitions, but this step wasn't really needed here)
+- Add special manipulations (rotate spine and head according to looking direction)
+- Mount the skeleton.
+- Feed it to the renderer as is (skipping renderer interpolation).
