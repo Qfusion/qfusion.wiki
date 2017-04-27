@@ -1,4 +1,4 @@
-Welcome to the 3D Artist's corner. Here you can learn about creating 3D models for qfuison.
+Welcome to the 3D Artist's corner. Here you can learn about creating 3D models for qfusion.
 
 _This page is still very much work in progress, and there seems to be little actual information on creating new 3D models and visual effects for qfusion_
 
