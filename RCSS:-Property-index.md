@@ -1,6 +1,6 @@
 Following is a full index of properties recognised by RCSS. The **Notes** column details important changes from the CSS specification.
 
-Name | Values | Initial value | Applies to | Inherited? | Percentages | Notes
+Name | Values | Initial value | Applies to | Inherited? | Perc. | Notes
 ---- | ------ | ------------- | ---------- | ---------- | ----------- | -----
 'background' | 'background-color' | | | | | Excludes images.
 'background-color' | \<colour\> | transparent | all | no | | 
