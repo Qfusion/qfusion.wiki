@@ -60,6 +60,8 @@ A number of input events send through key modifiers. In this case the following 
 **blur**
 >Sent to an element when it has focus removed.
 
+**firstrender**
+>Sent to a document (or a worldview) when it is rendered, but only once.
 
 #### Keyboard Events
 
