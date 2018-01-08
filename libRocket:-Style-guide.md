@@ -27,8 +27,6 @@ All of these elements can be styled through RCSS to be sized, positioned and ren
 4. Set the 'width' property of the sliderbar as appropriate. The height of the bar will be generated internally, but you can override this with the 'height' property, or use the 'min-height' and 'max-height' properties to influence it.
 5. Apply decorators to the elements as appropriate. 
 
-See the Rocket Invaders from Mars demo style sheet and the [templating tutorial](tutorials/window_template.html) for more pointers.
-
 #### The 'scrollbar-margin' property
 
 As described above, the scrollbar elements (scrollbarvertical and scrollbarhorizontal) will shorten themselves automatically to avoid a corner intersection. This can lead to scenarios where a scrollbar is popping on and off (during a window resize, for example) and causing the other scrollbar to rapidly change size. To avoid this, and force a scrollbar to always shorten itself for a corner, you can use the numerical 'scrollbar-margin' property on a scrollbar element. An element will shorten itself (on the bottom or right side, as appropriate) by the minimum of the appropriate corner dimension and the scrollbar margin.
