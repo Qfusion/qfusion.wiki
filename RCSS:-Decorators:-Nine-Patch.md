@@ -24,7 +24,7 @@ Offsets to the center part of texture from the corresponding edge. Use 'px' to s
 
 Property | Comment |
 --- | ---
-Value: | \<number\>
+Value: | \<number\> | <length>
 Initial: | auto
 Percentages: | N/A
 
