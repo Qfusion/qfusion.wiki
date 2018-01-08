@@ -39,6 +39,8 @@ Name | Values | Initial value | Applies to | Inherited? | Percentages | Notes
 'position' | static \| relative \| absolute \| fixed | static | all | no | N/A | 'fixed' is positioned like 'absolute' but ignores scrolling.
 'right' | \<length\> \| \<percentage\> | 0px | positioned elements | no | width of containing block | No 'auto'.
 'scrollbar-margin' | \<length\> | 0px | scrollbar-horizontal and scrollbar-vertical elements | no | N/A | Introduced for RCSS. Specifies a bottom / right margin (depending on orientation) that will collapse with the scrollbar on the complementary axis.
+'sound-hover' | \<string\> | | all | no | N/A | Sound to be played on 'hover' event.
+'sound-click' | \<string\> | | all | no | N/A | Sound to be played on 'click' event.
 'tab-index' | none \| auto | none | all | yes | N/A | Introduced for RCSS. Controls order of focus switching when the tab key is pressed.
 'text-align' | left \| right \| center | left | block-level elements | yes | N/A | 'justify' not supported.
 'text-decoration' | underline \| none | none | all | yes | N/A | 'overline', 'line-through' not supported.
