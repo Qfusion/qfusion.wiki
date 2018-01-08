@@ -178,7 +178,7 @@ Note that vertical padding, margins and borders of inline boxes are not taken in
 
 Property | Comment |
 --- | ---
-Value: | \<number\> \| \<length\> \| \<percentage\>
+Value: | \<em\> | \<rem\> \| \<length\> \| \<percentage\> \| \<in\> \| \<dp\>
 Initial: | 1.2
 Applies to: | all elements
 Inherited: | yes
@@ -188,8 +188,11 @@ This property determines the minimal height of the element's inline boxes.
 
 Values for this property have the following meanings:
 
-number
+em
 >The line height is set to the element's font height scaled by this number. 
+
+rem
+>The line height is set to the root element's font height scaled by this number. 
 
 length
 >The line height is set to this fixed value. 
