@@ -1,11 +1,17 @@
-```
-    ch : Gradient decorator usage in CSS:
+Gradient decorator usage example:
 
-        grad-decorator: gradient;    <-- keyword
+```css
+grad-decorator: gradient;
 
-        grad-dir: horizontal|vertical;	<--- direction
-        grad-start: #ff00ff;		<-- starting color (left or top)
-        grad-end: #00ff00;			<-- ending color (right or bottom)
+/* direction */
+grad-dir: horizontal|vertical;
 
-        grad-gradient: horizontal|vertical #rrggbb #rrggbb	<-- shortcut
+/* starting color (left or top) */
+grad-start: #ff00ff;
+
+/* ending color (right or bottom) */
+grad-end: #00ff00;
+
+/* shortcut */
+grad-gradient: horizontal|vertical #rrggbb #rrggbb;
 ```
