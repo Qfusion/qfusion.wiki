@@ -20,7 +20,6 @@ If you are not, read through this documentation while consulting the CSS2 specif
 10. [Text](RCSS%3A%20Text)
 11. [Cursors, Dragging and Tabbing](RCSS%3A%20User%20interface)
 12. [Decorators](RCSS%3A%20Decorators)
-13. [Font effects](RCSS%3A%20Font%20effects)
 
 ### Appendix
 
