@@ -77,4 +77,4 @@ pt
 >The font size is generated in points. One point is equal to 1/72 of an inch.
 
 dp
->The font size is generated in device-dependent points. This is the same as 'em' but physical device's pixels-per-inch ratio is taken into account.
+>The font size is generated in device-dependent points. This is the same as 'px' but device's physical pixels-per-inch ratio is taken into account.
