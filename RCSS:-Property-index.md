@@ -4,6 +4,7 @@ Name | Values | Initial value | Applies to | Inherited? | Percentages | Notes
 ---- | ------ | ------------- | ---------- | ---------- | ----------- | -----
 'background' | 'background-color' | | | | | Excludes images.
 'background-color' | \<colour\> | transparent | all | no | | 
+'background-music' | \<string\> | | | | | Only applies to document.
 'border-color' | 'border-top-color' 'border-right-color' 'border-bottom-color' 'border-left-color' | | | | | 
 'border-top' 'border-right' 'border-bottom' 'border-left' | 'border-\<edge\>-width' 'border-\<edge\>-color' | | | | | Excludes border style.
 'border-top-color' 'border-right-color' 'border-bottom-color' 'border-left-color' | \<color\> | black | all | no | N/A | 
