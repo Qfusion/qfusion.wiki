@@ -8,19 +8,9 @@ Value: | horizontal \| vertical
 Initial: | vertical
 Percentages: | N/A
 
-*gradient-start*
+*gradient-start*, *gradient-end*
 
-Starting color (left or top)
-
-Property | Comment |
---- | ---
-Value: | \<colour\>
-Initial: | N/A
-Percentages: | N/A
-
-*gradient-end*
-
-Ending color (right or bottom)
+Starting color (left or top) and ending color (right or bottom)
 
 Property | Comment |
 --- | ---
