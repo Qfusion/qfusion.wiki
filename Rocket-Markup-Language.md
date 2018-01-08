@@ -7,10 +7,10 @@ Contents
 1. [Elements](RML%3A%20Elements) - The basic RML element.
 2. [Documents](RML%3A%20Documents) - The HEAD and BODY of a document.
 3. [Images](RML%3A%20Images) - Referencing images.
-4. [Style Sheets](RML%3A%20Style%20sheets) - Adding style to RML documents.
+4. [Style Sheets](RML%3A%20Style-sheets) - Adding style to RML documents.
 5. [Forms](RML%3A%20Forms) - User-input forms.
 6. [Controls](RML%3A%20Controls) - Tabsets and window handles.
-7. [Data Display](RML%3A%20Data%20display) - Data grids and data selects.
+7. [Data Display](RML%3A-Data%-display) - Data grids and data selects.
 8. [Templates](RML%3A%20Templates) - Making all your windows look consistent.
 9. [Events](RML%3A%20Events) - Mouse clicks, movement, key presses, text entry. 
 
