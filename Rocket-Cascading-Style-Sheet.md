@@ -9,17 +9,17 @@ If you are not, read through this documentation while consulting the CSS2 specif
 ### Contents
 
 1. [Syntax and basic data types](RCSS%3A%20Syntax)
-2. [Selectors](RCSS%3A%20Selectors)
-3. [Assigning property values, Cascading and Inheritance](RCSS%3A%20Cascade)
-4. [Box model](RCSS%3A%20Box%20model)
-5. [Visual formatting model](RCSS%3A%20Visual%20formatting%20model)
-6. [Visual formatting model details](RCSS%3A%20Visual%20formatting%20model%20details)
-7. [Visual effects](RCSS%3A%20Visual%20effects)
-8. [Colours and backgrounds](RCSS%3A%20Colours%20and%20backgrounds)
-9. [Fonts](RCSS%3A%20Fonts)
-10. [Text](RCSS%3A%20Text)
-11. [Cursors, Dragging and Tabbing](RCSS%3A%20User%20interface)
-12. [Decorators](RCSS%3A%20Decorators)
+1. [Selectors](RCSS%3A%20Selectors)
+1. [Assigning property values, Cascading and Inheritance](RCSS%3A%20Cascade)
+1. [Box model](RCSS%3A%20Box%20model)
+1. [Visual formatting model](RCSS%3A%20Visual%20formatting%20model)
+1. [Visual formatting model details](RCSS%3A%20Visual%20formatting%20model%20details)
+1. [Visual effects](RCSS%3A%20Visual%20effects)
+1. [Colours and backgrounds](RCSS%3A%20Colours%20and%20backgrounds)
+1. [Fonts](RCSS%3A%20Fonts)
+1. [Text](RCSS%3A%20Text)
+1. [Cursors, Dragging and Tabbing](RCSS%3A%20User%20interface)
+1. [Decorators](RCSS%3A%20Decorators)
 
 ### Appendix
 
