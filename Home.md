@@ -1,7 +1,5 @@
 Welcome to the qfusion wiki!
 
-qfusion is the id Tech 2 derived game engine powering the game [Warsow](http://www.warsow.net).
-
 ***
 
 Features (incomplete list):
