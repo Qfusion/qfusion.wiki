@@ -10,13 +10,13 @@ Percentages: | N/A
 
 *gradient-start*, *gradient-end*
 
-Starting color (left or top) and ending color (right or bottom)
-
 Property | Comment |
 --- | ---
 Value: | \<colour\>
 Initial: | N/A
 Percentages: | N/A
+
+Starting color (left or top) and ending color (right or bottom)
 
 *gradient*
 
