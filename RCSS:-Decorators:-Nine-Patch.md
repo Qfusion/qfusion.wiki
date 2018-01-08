@@ -33,14 +33,10 @@ Negative sizes make the dimensions be calculated from the centre, not the edges.
 Usage example:
 
 ```css
-#header-top {
-    position: fixed;
-    top: 0dp; left: 0dp;
-    width: 100%;
-    height: 64dp;
+button {
     ninep-decorator: ninepatch;
-    ninep-src: /ui/baseui/gfx/logo;
-    ninep-coords: 0 0 0 1;
-    ninep-size: 0 0 0 512dp;
+    ninep-src: /ui/baseui/gfx/controls/button_purple;
+    ninep-coords: 0.125 0.125 0.125 0.125;
+    ninep-size: 4dp 4dp 4dp 4dp;
 }
 ```
