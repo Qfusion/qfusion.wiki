@@ -178,7 +178,7 @@ Note that vertical padding, margins and borders of inline boxes are not taken in
 
 Property | Comment |
 --- | ---
-Value: | \<em\> | \<rem\> \| \<length\> \| \<percentage\> \| \<in\> \| \<dp\>
+Value: | \<em\> | \<rem\> \| \<px\> \| \<percentage\> \| \<in\> \| \<dp\>
 Initial: | 1.2
 Applies to: | all elements
 Inherited: | yes
@@ -194,17 +194,24 @@ em
 rem
 >The line height is set to the root element's font height scaled by this number. 
 
-length
->The line height is set to this fixed value. 
+px
+>The line height is set to this fixed value, expressed in pixels. 
 
 percentage
 >The line height is set to the element's font height scaled by the percentage. 
 
+in
+>The line height is set to this fixed value, expressed in inches.
+
+dp
+>This is the same as 'px' but device's physical pixels-per-inch ratio is taken into account.
+
 ```css
-/* Three ways of setting the same line-height. */
+/* Four ways of setting the same line-height. */
 div
 {
     line-height: 1.3;
+    line-height: 1.3px;
     line-height: 1.3em;
     line-height: 130%;
 }
