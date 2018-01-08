@@ -4,7 +4,6 @@ RCSS implements a simpler version of the [CSS2 font model](http://www.w3.org/TR/
 * Improved performance. 
 
 Fonts are specified in a similar fashion.
-NOTE: You will need to load all ttf files via the C++ or python interfaces before they can be used in RCSS.
 
 ### Font specification properties
 
@@ -54,7 +53,7 @@ The 'font-weight' property can be used to request normal or bolded versions of a
 
 Property | Comment |
 --- | ---
-Value: | \<number\> \| \<percentage\>
+Value: | \<number\> \| \<percentage\> \| \<em\> \| \<rem\> \<in\> \| \<cm\> \| \<mm\> \| \<pt\> \| \<pc\> \| \<dp\>
 Initial: | 12
 Applies to: | all elements
 Inherited: | yes
@@ -67,3 +66,15 @@ number
 
 percentage
 >The font size is generated at the point size of the element's parent's font, scaled by the percentage. 
+
+em
+>The font generated size is equal to the size of the font that applies to the parent of the element in question. 
+
+rem
+>The font generated size is equal to the size of the font that applies to the root element. 
+
+pt
+>The font size is generated in points. One point is equal to 1/72 of an inch.
+
+dp
+>The font size is generated in device-dependent points. This is the same as 'em' but physical device's pixels-per-inch ratio is taken into account.
