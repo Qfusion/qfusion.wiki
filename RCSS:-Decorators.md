@@ -157,5 +157,5 @@ Rocket comes with several built-in decorators for displaying images and tiled im
 
 ### Qfusion decorators
 
-1. For displaying a color gradient, the [image](RCSS%3A%20Decorators%3A%20Gradient) decorator.
-2. For displaying an image in 9 sections, the [image](RCSS%3A%20Decorators%3A%20Nine-Patch) decorator.
+1. For displaying a color gradient, the [gradient](RCSS%3A%20Decorators%3A%20Gradient) decorator.
+2. For displaying an image in 9 sections, the [nine-patch](RCSS%3A%20Decorators%3A%20Nine-Patch) decorator.
