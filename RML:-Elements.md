@@ -1,5 +1,3 @@
-# RML: Elements
-
 Rocket has no prior understanding of XML elements other than the built-in [element types](RML%3A%20Element%20Index).
 
 When parsing a tag Rocket will look up custom elements associated with the tag name and fall back to a generic element. Very few custom elements are required as most of the power in Rocket comes from styling elements with [RCSS](RCSS) to produce the desired layout.
