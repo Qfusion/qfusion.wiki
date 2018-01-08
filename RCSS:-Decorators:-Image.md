@@ -28,12 +28,11 @@ Percentages: | N/A
 
 These values specify the texture coordinates to use when rendering the image. Values have the following meanings:
 
-number
-    Expected to be a floating-point number from 0 to 1, this is the raw texture coordinate. 
-length
-    Expected to be expressed in 'px' units and from 0 to the length of the appropriate texture axis. The texture will be rendered from (for -begin) or to (for -end) this pixel. 
-percentage
-    The texture will be rendered from (for -begin) ot to (for -end) this far across the appropriate texture axis. 
+Value | Comment |
+--- | ---
+number | Expected to be a floating-point number from 0 to 1, this is the raw texture coordinate.
+length | Expected to be expressed in 'px' units and from 0 to the length of the appropriate texture axis. The texture will be rendered from (for -begin) or to (for -end) this pixel.
+percentage | The texture will be rendered from (for -begin) ot to (for -end) this far across the appropriate texture axis. 
 
 *image-s*
 
