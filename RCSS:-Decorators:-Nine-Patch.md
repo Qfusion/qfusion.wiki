@@ -1,4 +1,4 @@
-The 'ninep' decorator works like a ['tiled-box' decorator](RCSS%3A%20Decorators3A%20Tiled box) but takes a single image as input.
+The 'ninep' decorator works like a ['tiled-box' decorator](../RCSS%3A%20Decorators%3A%20Tiled%20box) but takes a single image as input.
 
 *ninep-src*
 
