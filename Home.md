@@ -1,6 +1,4 @@
-Welcome to the qfusion wiki!
-
-***
+# Welcome to qfusion wiki!
 
 Features (incomplete list):
 
