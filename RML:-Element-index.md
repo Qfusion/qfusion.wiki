@@ -1,5 +1,3 @@
-# RML: Element Index
-
 The following is a list of elements supported by RML.
 
 Tag                                    | Attributes
