@@ -1,4 +1,4 @@
-Nine-patch decorator usage in CSS:
+Nine-patch decorator usage example in CSS:
 
 ```css
 ninep-decorator: ninepatch;
@@ -24,3 +24,5 @@ ninep-size-left: 8px;
 /* shortcut */
 ninep-size: 4px 4px 2px 8px;
 ```
+
+Negative sizes make the dimensions be calculated from the centre, not the edges.
