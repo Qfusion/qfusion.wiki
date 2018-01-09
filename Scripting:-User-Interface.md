@@ -29,6 +29,42 @@ Two local auto variables are accessible to inline event handlers. These are:
 <button onclick="console.log(event.getType() + '\n');" />
 ```
 
+### Embedding AngelScript into RML
+
+AngelScript code can be embedded into an RML document with the `<script>` tag. Similarly to Javascript, the script can be included from a separate file with the src attribute, or otherwise declared inline as loose content within the `<script>` tag. Any code embedded in this manner will be compiled with the document and will be available to inline event handlers in the RML. For example, the following document declares a AngelScript function in the `<script>` tag and calls it from an element's onclick hander.
+
+```html
+<rml>
+	<head>
+		<script>
+void Test() {
+	console.log('Hello world!\n');
+}
+		</script>
+	</head>
+	<body>
+		<button onclick="Test();">Continue</button>
+	</body>
+</rml>
+```
+
+AngelScript code declared inline in an RML file like this must begin at the beginning of the line like a normal AngelScript file.
+
+The following sample imports the test.as file instead of declaring the script inline (it is assumed the AngelScript file declares a Test() function).
+
+```html
+<rml>
+	<head>
+		<script src="test.as"></script>
+	</head>
+	<body>
+		<button onclick="Test();">Continue</button>
+	</body>
+</rml>
+```
+
+A document can include multiple `<script>` tags. 
+
 # Appendix
 
 1. [API Reference](Scripting%3A%20UI%20API%20Reference)
