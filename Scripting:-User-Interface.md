@@ -21,8 +21,8 @@ Separate lines can be separated by semi-colons like Javascript.
 ```
 Two local auto variables are accessible to inline event handlers. These are:
 
-* *[event](../Scripting%3A%20UI%20API%20Reference#event)*: The event currently being processed (ie, the event that triggered the handler).
-* *[self](../Scripting%3A%20UI%20API%20Reference#element)*: The element currently responding to the event.
+* *[event](Scripting%3A%20UI%20API%20Reference#event)*: The event currently being processed (ie, the event that triggered the handler).
+* *[self](Scripting%3A%20UI%20API%20Reference#element)*: The element currently responding to the event.
 
 ```html
 <button onclick="console.log(self.tagName + '\n');" />
