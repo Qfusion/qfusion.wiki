@@ -5,7 +5,7 @@ Features (incomplete list):
 * Fully open-source under the GPLv2 and easy to mod
 * Runs on Linux, MacOSX, Windows and Android (in development)
 * Modern and fast OpenGL 3.0 and OpenGL ES 2.0 renderer
-* Fully scriptable with [AngelScript](http://www.angelcode.com/angelscript/) (C++ style syntax)
+* Fully scriptable user interface with [AngelScript](http://www.angelcode.com/angelscript/) (C++ style syntax)
 * User Interface based on XHTML/CSS standards with support for remote content
 * Support for vertex and skeletal animation
 * Powerful multiplayer & e-sports features (global stats, friend lists, IRC, TV-server, etc.)
