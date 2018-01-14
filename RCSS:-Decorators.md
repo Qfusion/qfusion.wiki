@@ -151,11 +151,12 @@ button:active:hover
 Rocket comes with several built-in decorators for displaying images and tiled images behind elements.
 
 1. For displaying a single stretched image, the [image](RCSS%3A%20Decorators%3A%20Image) decorator.
-2. For tiling images horizontally, the [tiled-horizontal](RCSS%3A%20Decorators%3A%20Tiled%20horizontal) decorator.
-3. For tiling images vertically, the [tiled-vertical](RCSS%3A%20Decorators%3A%20Tiled%20vertical) decorator.
-4. For tiling images across a box, the [tiled-box](RCSS%3A%20Decorators%3A%20Tiled%20box) decorator.
+1. For tiling images horizontally, the [tiled-horizontal](RCSS%3A%20Decorators%3A%20Tiled%20horizontal) decorator.
+1. For tiling images vertically, the [tiled-vertical](RCSS%3A%20Decorators%3A%20Tiled%20vertical) decorator.
+1. For tiling images across a box, the [tiled-box](RCSS%3A%20Decorators%3A%20Tiled%20box) decorator.
 
 ### Qfusion decorators
 
 1. For displaying a color gradient, the [gradient](RCSS%3A%20Decorators%3A%20Gradient) decorator.
-2. For displaying an image in 9 sections, the [nine-patch](RCSS%3A%20Decorators%3A%20Nine-Patch) decorator.
+1. For displaying an image in 9 sections, the [nine-patch](RCSS%3A%20Decorators%3A%20Nine-Patch) decorator.
+1. For displaying a image in Scalable Vector Graphics format, the [svg](RCSS%3A%20Decorators%3A%20SVG) decorator.
