@@ -36,7 +36,7 @@ These are the actual effect names for them:
 ## 3.1. Quake3 style shaders
 Theses are the classic shaders found in Quake3 that define how a textures looks in the game. The should not be confused with the much more recent GPU based fragment and vertext shaders, even though qfusion has recently included a way to render these directly on the GPU also (which gives a nice speed boost). The original [q3map3 shader manual can be found here](http://q3map2.everyonelookbusy.net/shader_manual/).
 ### 3.1.1. qfusion Q3 style shader manual
-[Link to the full qfusion q3 style shader manual](https://github.com/viciious/qfusion/wiki/qfusion-shader-manual)
+[Link to the full qfusion q3 style shader manual](https://github.com/Qfusion/qfusion/wiki/qfusion-shader-manual)
 ## 3.2. GPU fragment and vertex shaders
 The preferred high level GPU shader language in qfusion is [GLSL](http://en.wikipedia.org/wiki/GLSL), specifically the OpenGL 2.0 ES subset. qfusion allows for loading these directly from your hard-drive (instead of embedding them in the engine code) which should allow for relative easy editing in theory. As this is a brand new feature there are no additional details available at the time of writing this
 _Please add any information you might have on working with GLSL shaders in qfusion_
@@ -61,7 +61,7 @@ When creating foliage, there are 3 things to set up: the foliage model, the foli
 
 There is a new shader directive 'q3map_foliage' that specifies how q3map2 applies foliage to a surface. It takes this form:
 
-> q3map_foliage <model> <scale> <density> <odds> <use inverse alpha>
+> q3map_foliage \<model\> \<scale\> \<density\> \<odds\> \<use inverse alpha\>
 
 > q3map_foliage models/foliage/grass_5.md3 1.0 16 0.025 0
 
@@ -79,35 +79,10 @@ If you have brush on terrain0 and grass on terrain1, then the blend shader would
 
 Where the higher-numbered terrain layer/shader uses normal vertex alpha to modulate the odds-of-occurring and the lower-numbered layer uses inverse alpha.
 
-### 4.3.2. Creating a foliage model
-
-Foliage models should be kept simple and small. Since they're entirely decorative and non-solid, you should avoid making a foliage model that looks as if it could block the player.
-
-For best results, make your models in your modeling application as a single object (multiple objects will slow down rendering) with a single texture/shader, and try to keep the polygon count as low as possible.
-
-This is how the foliage model shader should look like:
-
-    models/foliage/grass_5
-    {
-        surfaceparm trans
-        surfaceparm pointlight
-
-        cull disable
-
-        // distanceCull <inner&rt; <outer&rt; <alpha threshold&rt;
-        distanceCull 256 1024 0.4
-
-        {
-            map models/foliage/grass_tan.tga
-            alphaFunc GE128
-            rgbGen exactVertex
-            alphaGen vertex
-        }
-    }
-
 # 5. Map models
 VBO and instancing is supported by qfusion. 
 _Further details need to be filled_
+
 ## 5.1 misc_model entity
 If you want the model to act as map brushes set misc_model entity spawnflags to 6. Q3map2 accepts md3, lwo, ase and 3ds formats as misc_models. You can have different characteristics by setting other  spawnflags:
  
@@ -150,9 +125,11 @@ In qfusion you can capture an envshot (a cubemap shot) of your map at any moment
 Cubemap reflections aren't perfect reflection matches, but they render at very hight speed, not like a real reflection does.
 [This simple map](http://jal.quakedev.com/stuff/maptests/jd2q3test.pk3) has examples of cubemaps used as skyshot and water reflection.
 
-Here are a pair of examples of their use in a shader:
+Here is a pair of examples of their use in a shader:
 
-    cubemapped skybox
+* cubemapped skybox
+
+```
     textures/cubemaps/sky_cube03
     {
     surfaceparm noimpact
@@ -163,7 +140,11 @@ Here are a pair of examples of their use in a shader:
     qer_editorimage env/cube03_ny.tga
     skyparms env/cube03 512 -
     }
-    Cubemapped water
+```
+
+* cubemapped water
+
+```
     textures/wtest1/wtest1_water
     {
     qer_editorimage env/cube03_ny.tga
@@ -210,11 +191,13 @@ Here are a pair of examples of their use in a shader:
     rgbgen identity
     }
     }
+```
 
 Note how the cubemap passes are made inside "if textureCubeMap" conditions, this is for very old cards, which don't support cubemaps. A good practice is to add a second option for those cards, like this: "if ! textureCubeMap". This means if *not* texture cubemap support.
 
 ## 6.4. Distortion and per pixel lit materials
 _missing info_
+
 ## 6.5. Moving and rotating mirror\portal surfaces
 qfusion has support for moving and rotating mirror\portal surfaces. However, there are some restrictions on this feature because of the horrible way mirrors\portals work in Quake3 and compatibility had to be ensured.
 * If your mirror\portal rotates around an axis without moving no restrictions are made on the location of misc_surface_portal entity (however, it should be not further than 64 units at the start).
