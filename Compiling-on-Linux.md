@@ -8,7 +8,7 @@ FILE=`mktemp`.deb; wget "https://github.com/Picmip/qfusion/raw/master/debian/qfu
 
 ## 1.2. Clone git repository and generate the Makefile using CMake
 ```
-git clone https://github.com/Picmip/qfusion.git
+git clone https://github.com/Qfusion/qfusion.git
 cd qfusion
 git submodule update --init --recursive
 cd source && cmake .
