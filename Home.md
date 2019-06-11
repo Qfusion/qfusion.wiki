@@ -18,4 +18,4 @@ Features (incomplete list):
 ***
 Detailed documentation and tutorials can be found on the thematic wiki pages for:
 
-[[Developers|Code:-Developer's-corner] | [Scripters](https://github.com/Qfusion/qfusion/wiki/Script:-Modder%27s-corner) | [3D Artists](https://github.com/Qfusion/qfusion/wiki/Models:-3D-Artist%27s-corner) | [Mappers](https://github.com/Qfusion/qfusion/wiki/Levels:-Mapper%27s-corner) | [Others](https://github.com/Qfusion/qfusion/wiki/Other)
+[[Developers|Code:-Developer's-corner]] | [Scripters](https://github.com/Qfusion/qfusion/wiki/Script:-Modder%27s-corner) | [3D Artists](https://github.com/Qfusion/qfusion/wiki/Models:-3D-Artist%27s-corner) | [Mappers](https://github.com/Qfusion/qfusion/wiki/Levels:-Mapper%27s-corner) | [Others](https://github.com/Qfusion/qfusion/wiki/Other)
