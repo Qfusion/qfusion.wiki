@@ -16,13 +16,13 @@ The complete manual about the scripting language can be found [here](http://www.
 For a full list of qfusion scriptable gametype features refer to the AngelScript C registration file in the source code. Note that this is only for advanced users though ;)
 ***
 However here are some simple beginners tutorials:
-* [Assign different movement features to different players](https://github.com/viciious/qfusion/wiki/Script:-Different-movement)
-* [Assign different models to different players](https://github.com/viciious/qfusion/wiki/Script:-different-model-per-player)
-* [Creating new map entities](https://github.com/viciious/qfusion/wiki/Script:-new-map-entities)
-* [How to structure and package a mod](https://github.com/viciious/qfusion/wiki/Mod-structure-tutorial)
+* [[Assign different movement features to different players|Script:-Different-movement]]
+* [[Assign different models to different players|Script:-different-model-per-player]]
+* [[Creating new map entities|Script:-new-map-entities]]
+* [[How to structure and package a mod|Mod-structure-tutorial]]
 
 ***
-Other more or less unsorted scripting details mirrored from the Warsow wiki can be found [here](https://github.com/viciious/qfusion/wiki/Script:-Other-things).
+Other more or less unsorted scripting details mirrored from the Warsow wiki can be found [[here|Script:-Other-things]].
 
 ***
 Various details gathered from the coding forums:
