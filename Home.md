@@ -18,4 +18,4 @@ Features (incomplete list):
 ***
 Detailed documentation and tutorials can be found on the thematic wiki pages for:
 
-[[Developers|Code:-Developer's-corner]] | [[Scripters|Script:-Modder's-corner]] | [[3D Artists|Models:-3D-Artist's-corner]] | [[Mappers|Levels:-Mapper's-corner) | [[Others|Other]]
+[[Developers|Code:-Developer's-corner]] | [[Scripters|Script:-Modder's-corner]] | [[3D Artists|Models:-3D-Artist's-corner]] | [[Mappers|Levels:-Mapper's-corner]] | [[Others|Other]]
