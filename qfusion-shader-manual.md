@@ -1,7 +1,3 @@
-This is a mirror of the [qfusion shader manual on the Warsow wiki](http://www.warsow.net/wiki/ShaderManual). _still needs some format fixes_
-
-***
-
 # Credits
 
 Based on Quake III Arena Shader Manual By Paul Jaquays and Brian Hook
@@ -409,12 +405,12 @@ When using clampMap be make sure the texture is properly aligned on the brush. T
 #### Avoiding Distortion
 When seen at a given distance (which can vary, depending on hardware and the size of the texture), the compression phase of a stretch function will cause a “cross”-like visual artifact to form on the modified texture due to the way that textures are reduced. This occurs because the texture undergoing modification lacks sufficient “empty space” around the displayed (non-black) part of the texture. To compensate for this, make the non-zero portion of the texture substantially smaller (50% of maximum stretched size) than the dimensions of the texture. Then, write a scaling function (tcMod scale) into the appropriate shader phase, to enlarge the image to the desired proportion.
 
-### `animMap <frequency> <texture1> ... <texture16>`
+### `animMap <frequency> <texture1> ... [texture16]`
 
 The surfaces in the game can be animated by displaying a sequence of 1 to 16 frames (separate texture maps). These animations are affected by other keyword effects in the same and later shader stages.
 
-- <frequency> the number of times that the animation cycle will repeat within a one second time period. The larger the value, the more repeats within a second. Animations that should last for more than a second need to be expressed as decimal values.
-- <texture1> … <texture16> the texturepath/texture name for each animation frame must be explicitly listed. Up to sixteen frames (sixteen separate .tga files) can be used to make an animated sequence. Each frame is displayed for an equal subdivision of the frequency value.
+- *frequency* the number of times that the animation cycle will repeat within a one second time period. The larger the value, the more repeats within a second. Animations that should last for more than a second need to be expressed as decimal values.
+- *texture1 ... texture16* the texturepath/texture name for each animation frame must be explicitly listed. Up to sixteen frames (sixteen separate .tga files) can be used to make an animated sequence. Each frame is displayed for an equal subdivision of the frequency value.
 
 *Example*
 `AnimMap 0.25 animMap 10 textures/sfx/b_flame1.tga textures/sfx/b_flame2.tga textures/sfx/b_flame3.tga textures/sfx/b_flame4.tga` would be a 4 frame animated sequence, calling each frame in sequence over a cycle length of 4 seconds. Each frame would be displayed for 1 seconds before the next one is displayed. The cycle repeats after the last frame in sequence is shown.
@@ -538,11 +534,11 @@ Colors are assumed to be all white (1.0,1.0,1.0). All filters stages (lightmaps,
 
 Colors are generated using the specified waveform. An affected texture with become darker and lighter, but will not change hue. Hue stays constant. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are `sin`, `triangle`, `square`, `sawtooth`, `inversesawtooth`, `distanceramp` and `noise`.
 
-- <wave> May be any waveform
-- <base> Baseline value. The initial RGB formula of a color (normalilzed.
-- <amp> Amplitude. This is the degree of change from the baseline value. In some cases you will want values outside the 0.0 to 1.0 range, but it will induce clamping (holding at the maximum or minimum value for a time period) instead of continuous change.
-- <phase> See the explanation for phase under the waveforms heading of Key Concepts.
-- <freq> Frequency. This is a value (NOT normalized) that indicates peaks per second.
+- *wave* May be any waveform
+- *base* Baseline value. The initial RGB formula of a color (normalilzed.
+- *amp* Amplitude. This is the degree of change from the baseline value. In some cases you will want values outside the 0.0 to 1.0 range, but it will induce clamping (holding at the maximum or minimum value for a time period) instead of continuous change.
+- *phase* See the explanation for phase under the waveforms heading of Key Concepts.
+- *freq* Frequency. This is a value (NOT normalized) that indicates peaks per second.
 
 ### `rgbGen colorwave <red> <green> <blue> <func> <base> <amp> <phase> <freq>`
 
@@ -656,12 +652,11 @@ Used to specify a constant alpha value.
 
 Specifies how texture coordinates are generated and where they come from. Valid functions are base, lightmap, environment, cellshade, reflection and vector.
 
-- <base> = base texture coordinates from the original art.
-- <lightmap> = lightmap texture coordinates
-- <environment> = Make this object environment mapped.
-- <cellshade> = Used for game objects to emulate the cellshading effect.
-- <reflection> = Make this object environment mapped using cube mapping.
-- <vector> = New texcoord generation by world projection.
+- *base* = base texture coordinates from the original art.
+- *lightmap* = lightmap texture coordinates
+- *environment* = Make this object environment mapped.
+- *reflection* = Make this object environment mapped using cube mapping.
+- *vector* = New texcoord generation by world projection.
 
 ### `tcGen vector (<sx> <sy> <sz>) (<tx> <ty> <tz>)`
 
@@ -711,11 +706,11 @@ This should be the LAST tcMod in a stage. Otherwise there may be popping or snap
 
 Stretches the texture coordinates with the given function. Stretching is defined as stretching the texture coordinate away from the center of the polygon and then compressing it towards the center of the polygon.
 
-- <func> See the explanation of wave functions.
-- <base> A base value of one is the original dimension of the texture when it reaches the stretch stage. Inserting other values positive or negative in this variable will produce unknown effects.
-- <amplitude> This is the measurement of distance the texture will stretch from the base size. It is measured, like scroll, in textures. A value of 1 here will double the size of the texture at its peak.
-- <phase> See the explanation for phase under the deform vertexes keyword.
-- <frequency> This is wave peaks per second.
+- *func* See the explanation of wave functions.
+- *base* A base value of one is the original dimension of the texture when it reaches the stretch stage. Inserting other values positive or negative in this variable will produce unknown effects.
+- *amplitude* This is the measurement of distance the texture will stretch from the base size. It is measured, like scroll, in textures. A value of 1 here will double the size of the texture at its peak.
+- *phase* See the explanation for phase under the deform vertexes keyword.
+- *frequency* This is wave peaks per second.
 
 ### `tcMod <transform> <m00> <m01> <m10> <m11> <t0> <t1>`
 
@@ -733,10 +728,10 @@ This is for use by programmers.
 Applies turbulence to the texture coordinate. Turbulence is a back and forth churning and swirling effect on the texture.
 The parameters for this shader are defined as follows:
 
-- <base> Currently undefined.
-- <amplitude> This is essentially the intensity of the disturbance or twisting and squiggling of the texture.
-- <phase> See the explanation for phase under the deformVertexes keyword.
-- <freq> Frequency. This value is expressed as repetitions or cycles of the wave per second. A value of one would cycle once per second. A value of 10 would cycle 10 times per second. A value of 0.1 would cycle once every 10 seconds.
+- *base* Currently undefined.
+- *amplitude* This is essentially the intensity of the disturbance or twisting and squiggling of the texture.
+- *phase* See the explanation for phase under the deformVertexes keyword.
+- *freq* Frequency. This value is expressed as repetitions or cycles of the wave per second. A value of one would cycle once per second. A value of 10 would cycle 10 times per second. A value of 0.1 would cycle once every 10 seconds.
 
 ## `depthFunc <func>`
 
