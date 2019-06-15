@@ -438,7 +438,7 @@ Specifies a set of files to use as a cube map texture for environment mapping an
 
 Materials are used to define a deluxemap/dot3 shader stage. Any numeric value after diffusemap (texture) defines bumpscale - the "bumpyness" of heightmap. If no bumpmap has been specified, the engine will attempt to load the default images (with _bump and _gloss suffixes). `material textures/walls/stupid_wall.tga` loads textures/walls/stupid_wall_bump as heightmap with default bumpscale (or loads textures/walls/stupid_wall_norm as normalmap), textures/walls/stupid_wall_gloss as glossmap and either textures/walls/stupid_wall_decal or textures/walls_stupid_wall_add as decalmap.
 
-Design Notes:
+> Design Notes:
 > - Glossmaps are not required for materials to work properly, but heightmaps/normalmaps are.
 > - If one specifies both decalmap and rgbgen or alphagen for a material pass, the later will be applied to the decalmap only.
 > - Decalmaps with no alpha channel use additive blending (equivalent of `blendfunc gl_one gl_one`), otherwise alpha blending is used.
@@ -524,11 +524,11 @@ Valid <func> parameters are `wave`, `colorwave`, `identity`, `identityLighting`,
 
 ### `rgbGen identityLighting`
 
-Colors will be (1.0,1.0,1.0) if running without overbright bits (NT, linux, windowed modes), or (0.5, 0.5, 0.5) if running with overbright. Overbright allows a greater color range at the expense of a loss of precision. Additive and blended stages will get this by default.
+Colors will be `(1.0,1.0,1.0)` if running without overbright bits, or `(0.5, 0.5, 0.5)` if running with overbright. Overbright allows a greater color range at the expense of a loss of precision. Additive and blended stages will get this by default.
 
 ### `rgbGen identity`
 
-Colors are assumed to be all white (1.0,1.0,1.0). All filters stages (lightmaps, etc) will get this by default.
+Colors are assumed to be all white `(1.0,1.0,1.0)`. All filters stages (lightmaps, etc) will get this by default.
 
 ### `rgbGen wave <func> <base> <amp> <phase> <freq>`
 
@@ -737,15 +737,15 @@ The parameters for this shader are defined as follows:
 
 This controls the depth comparison function used while rendering. The default is `lequal` (less than or equal to) where any surface that is at the same depth or closer of an existing surface is drawn. This is used for textures with transparency or translucency. Under some circumstances you may wish to use `equal`, e.g. for lightmapped grates that are alpha tested (it is also used for mirrors) or `gequal` (greater than or equal to).
 
-## depthWrite
+## `depthWrite`
 
 By default, writes to the depth buffer when depthFunc passes will happen for opaque surfaces and not for translucent surfaces. Blended surfaces can have the depth writes forced with this function.
 
-## Detail
+## `Detail`
 
 Designates this stage as a detail texture stage, which means that if r_detailtextures is set to 0 then this stage will be ignored (detail will not be displayed). This keyword, by itself, does not affect rendering at all.
 
-## Grayscale
+## `Grayscale`
 
 When used in cojunction with a GLSL program, the final pixel color is converted to grayscale.
 
