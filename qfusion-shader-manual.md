@@ -1,7 +1,3 @@
-This is a mirror of the [qfusion shader manual on the Warsow wiki](http://www.warsow.net/wiki/ShaderManual). _still needs some format fixes_
-
-***
-
 # Credits
 
 Based on Quake III Arena Shader Manual By Paul Jaquays and Brian Hook
@@ -149,22 +145,22 @@ tcMod scale 3 3
 Every surface of a polygon has two sides, a front and a back. Typically, we only see the front or "out" side. For example, a solid block you only show the front side. In many applications we see both. For example, in water, you can see both front and a back. The same is true for things like grates and screens.
 To "cull" means to remove. The value parameter determines the type of face culling to apply. The default value is cull front if this keyword is not specified. However for items that should be inverted then the value back should be used. To disable culling, the value disable or none should be used. Only one cull instruction can be set for the shader.
 
-### cull front
+### `cull front`
 
 The front or "outside" of the polygon is not drawn in the world. This is the default value. It is used if the keyword "cull" appears in the content instructions without a <side> value or if the keyword cull does not appear at all in the shader.
 
-### cull back
+### `cull back`
 
 Removes the back or "inside" of a polygon from being drawn in the world.
 
-### cull disable, cull none
+### `cull disable`, `cull none`
 
 Neither side of the polygon is removed. Both sides are drawn in the game. Very useful for making panels or barriers that have no depth, such as grates, screens, metal wire fences and so on and for liquid volumes that the player can see from within. Also used for energy fields, sprites, and weapon effects (e.g.; plasma).
 
 >Design Note:
 >For things like grates and screens, put the texture with the cull none property on one face only. On the other faces, use a non-drawing texture.
 
-## deformVertexes
+## `deformVertexes`
 
 This function performs a general deformation on the surface's vertexes, changing the actual shape of the surface before drawing the shader passes. You can stack multiple deformVertexes commands to modify positions in more complex ways, making an object move in two dimensions, for instance.
 Specific parameter definitions for deform keywords:
@@ -204,18 +200,18 @@ It must be noted that an object made with this shader does not actually change p
 >Design Notes:
 >If an object is made up of surfaces with different shaders, all must have matching deformVertexes move values or the object will appear to tear itself apart.
 
-### deformVertexes autosprite
+### `deformVertexes autosprite`
 
 This function can be used to make any given triangle quad (pair of triangles that form a square rectangle) automatically behave like a sprite without having to make it a separate entity. This means that the "sprite" on which the texture is placed will rotate to always appear at right angles to the player's view as a sprite would. Any four-sided brush side, flat patch, or pair of triangles in a model can have the autosprite effect on it. The brush face containing a texture with this shader keyword must be square.
 
 >Design Notes:
 >This is best used on objects that would appear the same regardless of viewing angle. An example might be a glowing light flare.
 
-### deformVertexes autosprite2
+### `deformVertexes autosprite2`
 
 Is a slightly modified "sprite" that only rotates around the middle of its longest axis. This allows you to make a pillar of fire that you can walk around, or an energy beam stretched across the room.
 
-### deformVertexes autoparticle
+### `deformVertexes autoparticle`
 
 This creates a "sprite" that is automatically scaled with distance to prevent it from disappearing (usually used for small particles).
 
@@ -236,26 +232,26 @@ Fog brushes must be axial. This means that only square or rectangular brushes ma
 >- If a room is to be filled completely with a fog volume, it can only be entered through one surface (and still have the fog function correctly).
 >- Additional shader passes may be placed on a fog brush, as with other brushes.
 
-## nopicmip
+## `nopicmip`
 
 This causes the texture to ignore user-set values for the r_picmip cvar command. The image will always be high resolution.
 Example: used to keep images and text in the heads up display from blurring when user optimizes the game graphics.
 
-## nomipmap
+## `nomipmap`
 
 This implies nopicmip, but also prevents the generation of any lower resolution mipmaps for use by the 3d card. This will cause the texture to alias when it gets smaller, but there are some cases where you would rather have this than a blurry image. Sometimes thin slivers of triangles force things to very low mipmap levels, which leave a few constant pixels on otherwise scrolling special effects.
 
-## nocompress
+## `nocompress`
 
-## nofiltering
+## `nofiltering`
 
 Disables bilinear and trilinear filtering modes for the shader.
 
-## polygonOffset
+## `polygonOffset`
 
 Surfaces rendered with the polygonOffset keyword are rendered slightly off the polygon's surface. This is typically used for wall markings and "decals". The distance between the offset and the polygon is fixed. It is not a variable.
 
-## portal
+## `portal`
 
 Specifies that this texture is the surface for a portal or mirror. For portal surfaces (mirrors do not require this setup anymore), in the game map, a portal entity must be placed directly in front of the texture (within 64 game units). All this does is set sort portal, so it isn’t needed if you specify that explicitly.
 
@@ -484,15 +480,15 @@ Blend functions are the keyword commands that tell the qfusion graphic engine’
 
 The most common blend functions are set up here as simple commands, and should be used unless you really know what you are doing.
 
-#### blendfunc add
+#### `blendfunc add`
 
 This is a shorthand command for `blendfunc gl_one gl_one`. Effects like fire and energy are additive.
 
-#### blendfunc filter
+#### `blendfunc filter`
 
 This is a shorthand command that can be substituted for either `blendfunc gl_dst_color gl_zero` or `blendfunc gl_zero gl_src_color`. A filter will always result in darker pixels than what is behind it, but it can also remove color selectively. Lightmaps are filters.
 
-#### blendfunc blend
+#### `blendfunc blend`
 
 Shorthand for `blendfunc gl_src_alpha gl_one_minus_src_alpha`. This is conventional transparency, where part of the background is mixed with part of the texture.
 
@@ -511,7 +507,7 @@ The process for calculating the final look of a texture in place in the game wor
 Each pass or “stage” of blending is combined (in a cumulative manner) with the color data passed onto it by the previous stage. How that data combines together depends on the values chosen for the Source Blends and Destination Blends at each stage. Remember it’s numbers that are being mathematically combined together that are ultimately interpreted as colors.
 A general rule is that any Source Blend other than `GL_ONE` (or `GL_SRC_ALPHA` where the alpha channel is entirely white) will cause the Source to become darker.
 
-### `Source Blend <srcBlend>`
+### Source Blend <srcBlend>
 
 The following values are valid for the Source Blend part of the equation.
 
@@ -523,7 +519,7 @@ The following values are valid for the Source Blend part of the equation.
 - `GL_SRC_ALPHA` The TGA file being used for the Source data must have an alpha channel in addition to its RGB channels (for a total of four channels). The alpha channel is an 8-bit black and white only channel. An entirely white alpha channel will not darken the Source.
 - `GL_ONE_MINUS_SRC_ALPHA` This is the same as `GL_SRC_ALPHA` except that the value in the alpha channel is inverted by subtracting it from one. (i.e.; A=1.0 – SRC.A)
 
-### `Destination Blend <dstBlend>`
+### Destination Blend <dstBlend>
 
 The following values are valid for the Destination Blend part of the equation.
 
@@ -548,11 +544,11 @@ The most common reason to use rgbGen is to pulsate something. This means that th
 If no rgbGen is specified, either identityLighting or identity will be selected, depending on which blend modes are used.
 Valid <func> parameters are wave, colorwave, identity, identityLighting, entity, entityColorWave, oneMinusEntity, vertex, exactVertex, oneMinusVertex, lightingDiffuse, lightingDiffuseOnly, lightingAmbientOnly, custom, customWave, customColorWave, teamColor, teamColorWave and const.
 
-### rgbGen identityLighting
+### `rgbGen identityLighting`
 
 Colors will be (1.0,1.0,1.0) if running without overbright bits (NT, linux, windowed modes), or (0.5, 0.5, 0.5) if running with overbright. Overbright allows a greater color range at the expense of a loss of precision. Additive and blended stages will get this by default.
 
-### rgbGen identity
+### `rgbGen identity`
 
 Colors are assumed to be all white (1.0,1.0,1.0). All filters stages (lightmaps, etc) will get this by default.
 
@@ -570,14 +566,14 @@ Colors are generated using the specified waveform. An affected texture with beco
 
 Colors are generated multiplying the constant value with the specified waveform. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are sin, triangle, square, sawtooth, inversesawtooth and noise.
 
-### rgbGen entity
+### `rgbGen entity`
 
 Colors are grabbed from the entity’s modulate field. This is used for things like explosions.
 
 >Design Note:
 >This keyword would probably not be used by a level designer.
 
-### rgbGen oneMinusEntity
+### `rgbGen oneMinusEntity`
 
 Colors are grabbed from 1.0 minus the entity’s modulate field.
 
@@ -585,44 +581,44 @@ Colors are grabbed from 1.0 minus the entity’s modulate field.
 >This keyword would probably not be used by a level designer.
 
 
-### rgbGen vertex
+### `rgbGen vertex`
 
 Colors are filled in directly by the data from the map or model files.
 
 >Design Note:
 >rgbGen vertex should be used when you want the RGB values to be computed for a static model (i.e. mapobject) in the world using precomputed static lighting from Q3BSP. This would be used on things like the gargoyles, the portal frame, skulls, and other decorative models put into the world.
 
-### rgbgen exactVertex
+### `rgbgen exactVertex`
 
 Colors are filled in directly by the data from the map or model files. No overbrights bitshifting is performed.
 
-### rgbGen oneMinusVertex
+### `rgbGen oneMinusVertex`
 
 Same as rgbGen vertex, but inverted.
 
 >Design Note:
 >This keyword would probably not be used by a level designer.
 
-### rgbGen lightingDiffuse
+### `rgbGen lightingDiffuse`
 
 Colors are computed using a standard diffuse lighting equation. It uses the vertex normals to illuminate the object correctly.
 
 >Design Note:
 > `rgbGen lightingDiffuse` is used when you want the RGB values to be computed for a dynamic model (i.e. non-map object) in the world using regular in-game lighting. For example, you would specify on shaders for items, characters, weapons, etc.
 
-### rgbGen lightingDiffuseOnly
+### `rgbGen lightingDiffuseOnly`
 
 Colors are computed using a standard diffuse lighting equation. It uses the vertex normals to illuminate the object correctly. Not affected by ambient lighting.
 
-### rgbGen lightingAmbientOnly
+### `rgbGen lightingAmbientOnly`
 
 Only ambient lighting is applied. Not affected by diffuse lighting.
 
-### rgbGen const\constant <red> <green> <blue>
+### `rgbGen const\constant <red> <green> <blue>`
 
 Generates a constant RGB value.
 
-### rgbGen custom\teamColor <num>
+### `rgbGen custom\teamColor <num>`
 
 Generates a constant RGB value set by the clientside game module.
 
@@ -630,7 +626,7 @@ Generates a constant RGB value set by the clientside game module.
 
 The alpha channel can be specified like the RGB channels. If not specified, either “identity” or “vertex” will be selected.
 
-### alphaGen identity
+### `alphaGen identity`
 
 Alpha is assumed to be 1.0 (no translucency).
 
@@ -638,19 +634,19 @@ Alpha is assumed to be 1.0 (no translucency).
 
 Alpha is generated using the specified waveform. Note that the alpha value will not go below 0 (transparent) or above 1 (opaque). See the explanation of wave functions.
 
-### alphaGen vertex\exactVertex
+### `alphaGen vertex\exactVertex`
 
 Alpha is filled in directly by the data from the map or model files.
 
-### alphaGen oneMinusVertex
+### `alphaGen oneMinusVertex`
 
 Same as alphaGen vertex, but inverted.
 
-### alphaGen entity
+### `alphaGen entity`
 
 Alpha is grabbed from the entity’s modulate field. This is used for things like explosions.
 
-### alphaGen oneMinusEntity
+### `alphaGen oneMinusEntity`
 
 Same as alphaGen entity, but inverted.
 
