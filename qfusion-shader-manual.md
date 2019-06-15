@@ -1,3 +1,7 @@
+This is a mirror of the [qfusion shader manual on the Warsow wiki](http://www.warsow.net/wiki/ShaderManual). _still needs some format fixes_
+
+***
+
 # Credits
 
 Based on Quake III Arena Shader Manual By Paul Jaquays and Brian Hook
@@ -217,7 +221,7 @@ This creates a "sprite" that is automatically scaled with distance to prevent it
 
 ## `fogparms <red value> <green value> <blue value> <distance to opaque> [clear distance]`
 
-Note: you must also specify "surfaceparm fog" to cause q3map to identify the surfaces inside the volume. Fogparms only describes how to render the fog on the surfaces.
+Note: you must also specify `surfaceparm fog` to cause q3map to identify the surfaces inside the volume. Fogparms only describes how to render the fog on the surfaces.
 
  - red value green value blue value: these are normalized values. A good computer art program should give you the RGB values for a color. To obtain the values that define fog color, divide the desired color’s Red, Green and Blue values by 255 to obtain three normalized numbers within the 0.0 to 1.0 range.
  - distance to opaque: this is the distance (in game units) until the fog becomes totally opaque, as measured from the point of view of the observer. By making the height of the fog brush shorter than the distance to opaque, the apparent density of the fog can be reduced (because it never reaches the depth at which full opacity occurs).
@@ -261,19 +265,19 @@ Use this keyword to fine-tune the depth sorting of shaders as they are compared 
 The default behavior is to put all blended shaders in sort additive and all other shaders in sort opaque, so you only need to specify this when you are trying to work around a sorting problem with multiple transparent surfaces in a scene.
 The value here can be either a numerical value or one of the keywords in the following list (listed in order of ascending priority):
 
-- portal (1): this surface is a portal, it draws over every other shader seen inside the portal, but before anything in the main view.
-- sky (2): typically, the sky is the farthest surface in the game world. Drawing this after other opaque surfaces can be an optimization on some cards. This currently has the wrong value for this purpose, so it doesn't do much of anything.
-- opaque (3): this surface is opaque (rarely needed since this is the default with no blendfunc).
-- banner (6): transparent, but very close to walls.
-- underwater (8): draw behind normal transparent surfaces.
-- additive (9): normal transparent surface (default for shaders with blendfuncs).
-- nearest (16): this shader should always sort closest to the viewer, e.g. muzzle flashes and blend blobs.
+- `portal` (1): this surface is a portal, it draws over every other shader seen inside the portal, but before anything in the main view.
+- `sky` (2): typically, the sky is the farthest surface in the game world. Drawing this after other opaque surfaces can be an optimization on some cards. This currently has the wrong value for this purpose, so it doesn't do much of anything.
+- `opaque` (3): this surface is opaque (rarely needed since this is the default with no blendfunc).
+- `banner` (6): transparent, but very close to walls.
+- `underwater` (8): draw behind normal transparent surfaces.
+- `additive` (9): normal transparent surface (default for shaders with blendfuncs).
+- `nearest` (16): this shader should always sort closest to the viewer, e.g. muzzle flashes and blend blobs.
 
-## noDepthTest
+## `noDepthTest`
 
-## offsetMappingScale
+## `offsetMappingScale`
 
-## glossExponent
+## `glossExponent`
 
 ## `if [!] <operand1> [<operator1 value1> <logic op [!] <opd1> [opr2 val2]>...]`
 
@@ -292,28 +296,7 @@ The following operands may be used for bulding expressions:
 - `deluxe` or deluxeMaps: TRUE (1) if GLSL is TRUE, deluxemaps are available in the current map and the value of cvar r_lighting_deluxemapping is non-zero.
 - `portalMaps`: TRUE(1) if the value of cvar r_portalmaps is non-zero.
 
-* Example: checking whether the GL_ARB_texture_cube_map extension is present*
-
-```
-textures/liquids/calm_poollight_cube
-{
-...
-
-if textureCubeMap
-// the same as 'if textureCubemap != FALSE'
-// the same as 'if ! textureCubemap == FALSE’
-// the same as 'if textureCubemap != FALSE && maxTextureUnits >= 1'
-{
-cubemap cubemaps/test
-rgbgen identity
-}
-endif
-
-...
-}
-```
-
-## endif
+## `endif`
 
 This keyword marks the end of the if block. This makes nested if blocks possible.
 
@@ -411,10 +394,10 @@ A stage can specify a texture map, a color function, an alpha function, a textur
 
 Specifies the source texture map (a 24 or 32-bit TGA file) used for this stage. The texture may or may not contain alpha channel information. Keywords $rgb and $alpha are optional and may be used to extract the specified color range from the input texture: the $rgb keyword takes red, green and blue components from the texture and ignores the alpha; $alpha has an opposite meaning. The special keywords $lightmap, $whiteimage, $particleimage, $dlight may be substituted in lieu of an actual texture map name. In those cases, the texture named in the first line of the shader becomes the texture that supplies the light mapping data for the process.
 
- - $lightmap This is the overall lightmap for the game world. It is calculated during the Q3MAP process. It is the initial color data found in the framebuffer. Note: due to the use of overbright bits in light calculation, the keyword rgbGen identity must accompany all $lightmap instructions.
- - $whiteimage This is used for specular lighting on models. This is is a white image generated internally by the game. This image can be used in lieu of $lightmap or an actual texture map if, for example, you wish for the vertex colors to come through unaltered.
- - $particleimage This is a name for internally computed image used for particles (always the same).
- - $portalmap/$mirrormap An instruction indicating that contents of a portal have to be rendered to a texture. After that, this texture may be used as a regular shader image.
+ - `$lightmap` This is the overall lightmap for the game world. It is calculated during the Q3MAP process. It is the initial color data found in the framebuffer. Note: due to the use of overbright bits in light calculation, the keyword rgbGen identity must accompany all $lightmap instructions.
+ - `$whiteimage` This is used for specular lighting on models. This is is a white image generated internally by the game. This image can be used in lieu of $lightmap or an actual texture map if, for example, you wish for the vertex colors to come through unaltered.
+ - `$particleimage` This is a name for internally computed image used for particles (always the same).
+ - `$portalmap/$mirrormap` An instruction indicating that contents of a portal have to be rendered to a texture. After that, this texture may be used as a regular shader image.
 
 ### `clampMap <texturePath/textureName>`
 
@@ -426,7 +409,7 @@ When using clampMap be make sure the texture is properly aligned on the brush. T
 #### Avoiding Distortion
 When seen at a given distance (which can vary, depending on hardware and the size of the texture), the compression phase of a stretch function will cause a “cross”-like visual artifact to form on the modified texture due to the way that textures are reduced. This occurs because the texture undergoing modification lacks sufficient “empty space” around the displayed (non-black) part of the texture. To compensate for this, make the non-zero portion of the texture substantially smaller (50% of maximum stretched size) than the dimensions of the texture. Then, write a scaling function (tcMod scale) into the appropriate shader phase, to enlarge the image to the desired proportion.
 
-### `animMap <frequency> <texture1> … <texture16>`
+### `animMap <frequency> <texture1> ... <texture16>`
 
 The surfaces in the game can be animated by displaying a sequence of 1 to 16 frames (separate texture maps). These animations are affected by other keyword effects in the same and later shader stages.
 
@@ -439,7 +422,7 @@ The surfaces in the game can be animated by displaying a sequence of 1 to 16 fra
 >Design Note:
 >To make a texture image appear for an unequal (longer) amount of time (compared to other frames), repeat that frame more than once in the sequence.
 
-### `animClampMap <frequency> <texture1> … <texture16>`
+### `animClampMap <frequency> <texture1> ... <texture16>`
 
 This is a combination of both clampMap and animMap commands.
 
@@ -458,12 +441,11 @@ Specifies a set of files to use as a cube map texture for environment mapping an
 ### `material [$rgb|$alpha|$left|$right] diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]`
 
 Materials are used to define a deluxemap/dot3 shader stage. Any numeric value after diffusemap (texture) defines bumpscale - the "bumpyness" of heightmap. If no bumpmap has been specified, the engine will attempt to load the default images (with _bump and _gloss suffixes). `material textures/walls/stupid_wall.tga` loads textures/walls/stupid_wall_bump as heightmap with default bumpscale (or loads textures/walls/stupid_wall_norm as normalmap), textures/walls/stupid_wall_gloss as glossmap and either textures/walls/stupid_wall_decal or textures/walls_stupid_wall_add as decalmap.
-Materials are effectively shader metapasses: they also include additive dlights pass and optional modulative diffuse pass for world surfaces. A material stage also automatically sets noModulativeDlights to true for its parent shader.
 
 Design Notes:
 > - Glossmaps are not required for materials to work properly, but heightmaps/normalmaps are.
 > - If one specifies both decalmap and rgbgen or alphagen for a material pass, the later will be applied to the decalmap only.
-> - Decalmaps with no alpha channel use additive blending (equivalent of blendfunc gl_one gl_one), otherwise alpha blending is used.
+> - Decalmaps with no alpha channel use additive blending (equivalent of `blendfunc gl_one gl_one`), otherwise alpha blending is used.
 
 ### `distortion dudvmap [normalmap]`
 
@@ -540,9 +522,9 @@ If no blendFunc is specified then no blending will take place.
 ## `rgbGen <func>`
 
 There are two color sources for any given shader, the texture file and the vertex colors. Output at any given time will be equal to TEXTURE multiplied by VERTEXCOLOR. Most of the time VERTEXCOLOR will default to white (which is a normalized value of 1.0), so output will be TEXTURE (this usually lands in the Source side of the shader equation). Sometimes you do the opposite and use TEXTURE = WHITE, but this is only commonly used when doing specular lighting on entities (i.e.; shaders that level designers will probably never create)
-The most common reason to use rgbGen is to pulsate something. This means that the VERTEXCOLOR will oscillate between two values, and that value will be multiplied (darkening) the texture.
-If no rgbGen is specified, either identityLighting or identity will be selected, depending on which blend modes are used.
-Valid <func> parameters are wave, colorwave, identity, identityLighting, entity, entityColorWave, oneMinusEntity, vertex, exactVertex, oneMinusVertex, lightingDiffuse, lightingDiffuseOnly, lightingAmbientOnly, custom, customWave, customColorWave, teamColor, teamColorWave and const.
+The most common reason to use `rgbGen` is to pulsate something. This means that the VERTEXCOLOR will oscillate between two values, and that value will be multiplied (darkening) the texture.
+If no rgbGen is specified, either `identityLighting` or `identity` will be selected, depending on which blend modes are used.
+Valid <func> parameters are `wave`, `colorwave`, `identity`, `identityLighting`, `entity`, `entityColorWave`, `oneMinusEntity`, `vertex`, `exactVertex`, `oneMinusVertex`, `lightingDiffuse`, `lightingDiffuseOnly`, `lightingAmbientOnly`, `custom`, `customWave`, `customColorWave`, `teamColor`, `teamColorWave` and `const`.
 
 ### `rgbGen identityLighting`
 
@@ -554,7 +536,7 @@ Colors are assumed to be all white (1.0,1.0,1.0). All filters stages (lightmaps,
 
 ### `rgbGen wave <func> <base> <amp> <phase> <freq>`
 
-Colors are generated using the specified waveform. An affected texture with become darker and lighter, but will not change hue. Hue stays constant. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are sin, triangle, square, sawtooth, inversesawtooth, distanceramp and noise.
+Colors are generated using the specified waveform. An affected texture with become darker and lighter, but will not change hue. Hue stays constant. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are `sin`, `triangle`, `square`, `sawtooth`, `inversesawtooth`, `distanceramp` and `noise`.
 
 - <wave> May be any waveform
 - <base> Baseline value. The initial RGB formula of a color (normalilzed.
@@ -586,7 +568,7 @@ Colors are grabbed from 1.0 minus the entity’s modulate field.
 Colors are filled in directly by the data from the map or model files.
 
 >Design Note:
->rgbGen vertex should be used when you want the RGB values to be computed for a static model (i.e. mapobject) in the world using precomputed static lighting from Q3BSP. This would be used on things like the gargoyles, the portal frame, skulls, and other decorative models put into the world.
+>`rgbGen vertex` should be used when you want the RGB values to be computed for a static model (i.e. mapobject) in the world using precomputed static lighting from Q3BSP. This would be used on things like the gargoyles, the portal frame, skulls, and other decorative models put into the world.
 
 ### `rgbgen exactVertex`
 
@@ -594,7 +576,7 @@ Colors are filled in directly by the data from the map or model files. No overbr
 
 ### `rgbGen oneMinusVertex`
 
-Same as rgbGen vertex, but inverted.
+Same as `rgbGen vertex`, but inverted.
 
 >Design Note:
 >This keyword would probably not be used by a level designer.
@@ -624,7 +606,7 @@ Generates a constant RGB value set by the clientside game module.
 
 ## `alphaGen <func>`
 
-The alpha channel can be specified like the RGB channels. If not specified, either “identity” or “vertex” will be selected.
+The alpha channel can be specified like the RGB channels. If not specified, either `identity` or `vertex` will be selected.
 
 ### `alphaGen identity`
 
@@ -648,7 +630,7 @@ Alpha is grabbed from the entity’s modulate field. This is used for things lik
 
 ### `alphaGen oneMinusEntity`
 
-Same as alphaGen entity, but inverted.
+Same as `alphaGen entity`, but inverted.
 
 ### `alphaGen dot [min] [max]`
 
