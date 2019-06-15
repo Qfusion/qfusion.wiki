@@ -113,10 +113,10 @@ Specifies how to use the surface as a sky, including an optional far box (stars,
     cloudheight: controls apparent curvature of the cloud layers – lower numbers mean more curvature (and thus more distortion at the horizons). Higher height values create "flatter" skies with less horizon distortion. Think of height as the radius of a sphere on which the clouds are mapped. Good ranges are 64 to 256. The default value is 128.
     nearbox: specified as farbox, to be alpha blended on top of the clouds. This has not been tested in a long time, so it probably doesn't actually work. Set to "-" to ignore.
 
-Design Notes:
-> If you are making a map where the sky is seen by looking up most of the time, use a lower cloudheight value. Under those circumstances the tighter curve looks more dynamic. If you are making a map where the sky is seen by looking out windows most of the time or has a map area that is open to the sky on one or more sides, use a higher height to make the clouds seem more natural. Be aware that the skybox does not wrap around the entire world. The "floor" or bottom face of the skybox is not drawn by the game. If a player in the game can see that face, they will see the "hall of mirrors" effect.
+>Design Notes:
+>If you are making a map where the sky is seen by looking up most of the time, use a lower cloudheight value. Under those circumstances the tighter curve looks more dynamic. If you are making a map where the sky is seen by looking out windows most of the time or has a map area that is open to the sky on one or more sides, use a higher height to make the clouds seem more natural. Be aware that the skybox does not wrap around the entire world. The "floor" or bottom face of the skybox is not drawn by the game. If a player in the game can see that face, they will see the "hall of mirrors" effect.
 
-Example: sky script
+*Example: sky script*
 
 ```
 textures/skies/xtoxicsky_dm9
@@ -161,8 +161,8 @@ Removes the back or "inside" of a polygon from being drawn in the world.
 
 Neither side of the polygon is removed. Both sides are drawn in the game. Very useful for making panels or barriers that have no depth, such as grates, screens, metal wire fences and so on and for liquid volumes that the player can see from within. Also used for energy fields, sprites, and weapon effects (e.g.; plasma).
 
-Design Note:
-> For things like grates and screens, put the texture with the cull none property on one face only. On the other faces, use a non-drawing texture.
+>Design Note:
+>For things like grates and screens, put the texture with the cull none property on one face only. On the other faces, use a non-drawing texture.
 
 ## deformVertexes
 
@@ -176,9 +176,8 @@ Specific parameter definitions for deform keywords:
     phase: see Waveforms in the introduction for a description of phase.
     frequency: see Waveforms in the introduction for a description of frequency.
 
-Design Notes:
-
-    The div and amplitude parameters, when used in conjunction with liquid volumes like water should take into consideration how much the water will be moving. A large ocean area would have have massive swells (big div values) that rose and fell dramatically (big amplitude values). While a small, quiet pool may move very little.
+>Design Notes:
+>The div and amplitude parameters, when used in conjunction with liquid volumes like water should take into consideration how much the water will be moving. A large ocean area would have have massive swells (big div values) that rose and fell dramatically (big amplitude values). While a small, quiet pool may move very little.
 
 ### `deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>`
 
@@ -187,9 +186,9 @@ Designed for water surfaces, modifying the values differently at each point. It 
 ### `deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0>`
 
 This deformation affects the normals of a vertex without actually moving it, which will effect later shader options like lighting and especially environment mapping. If the shader stages don't use normals in any of their calculations, there will be no visible effect.
-Design Notes:
 
-    Putting values of 0.1 t o 0.5 in Amplitude and 1.0 to 4.0 in the Frequency can produce some satisfying results. Some things that have been done with it: a small fluttering bat, falling leaves, rain, flags.
+>Design Notes:
+>Putting values of 0.1 t o 0.5 in Amplitude and 1.0 to 4.0 in the Frequency can produce some satisfying results. Some things that have been done with it: a small fluttering bat, falling leaves, rain, flags.
 
 ### `deformVertexes bulge <bulgeWidth> <bulgeHeight> <bulgeSpeed> [bulgeBase]`
 
@@ -201,16 +200,16 @@ This keyword is used to make a brush, curve patch or md3 model appear to move to
 The <func> <base> <amplitude> <phase> and <freq> values are the same as found in other wave form manipulations.
 The product of the function modifies the values x, y, and z. Therefore, if you have an amplitude of 5 and an x value of 2, the object will travel 10 units from its point of origin along the x axis. This results in a total of 20 units of motion along the x axis, since the amplitude is the variation both above and below the base.
 It must be noted that an object made with this shader does not actually change position, it only appears to.
-Design Notes:
 
-    If an object is made up of surfaces with different shaders, all must have matching deformVertexes move values or the object will appear to tear itself apart.
+>Design Notes:
+>If an object is made up of surfaces with different shaders, all must have matching deformVertexes move values or the object will appear to tear itself apart.
 
 ### deformVertexes autosprite
 
 This function can be used to make any given triangle quad (pair of triangles that form a square rectangle) automatically behave like a sprite without having to make it a separate entity. This means that the "sprite" on which the texture is placed will rotate to always appear at right angles to the player's view as a sprite would. Any four-sided brush side, flat patch, or pair of triangles in a model can have the autosprite effect on it. The brush face containing a texture with this shader keyword must be square.
-Design Notes:
 
-    This is best used on objects that would appear the same regardless of viewing angle. An example might be a glowing light flare.
+>Design Notes:
+>This is best used on objects that would appear the same regardless of viewing angle. An example might be a glowing light flare.
 
 ### deformVertexes autosprite2
 
@@ -231,11 +230,11 @@ Note: you must also specify "surfaceparm fog" to cause q3map to identify the sur
 The fog volume can only have one surface visible (from outside the fog).
 Fog must be made of one brush. It cannot be made of adjacent brushes.
 Fog brushes must be axial. This means that only square or rectangular brushes may contain fog, and those must have their edges drawn along the axes of the map grid (all 90 degree angles).
-Design Notes:
 
-    If a water texture contains a fog parameter, it must be treated as if it were a fog texture when in use.
-    If a room is to be filled completely with a fog volume, it can only be entered through one surface (and still have the fog function correctly).
-    Additional shader passes may be placed on a fog brush, as with other brushes.
+>Design Notes:
+>- If a water texture contains a fog parameter, it must be treated as if it were a fog texture when in use.
+>- If a room is to be filled completely with a fog volume, it can only be entered through one surface (and still have the fog function correctly).
+>- Additional shader passes may be placed on a fog brush, as with other brushes.
 
 ## nopicmip
 
@@ -435,10 +434,8 @@ The surfaces in the game can be animated by displaying a sequence of 1 to 16 fra
 
 Example: AnimMap 0.25 animMap 10 textures/sfx/b_flame1.tga textures/sfx/b_flame2.tga textures/sfx/b_flame3.tga textures/sfx/b_flame4.tga would be a 4 frame animated sequence, calling each frame in sequence over a cycle length of 4 seconds. Each frame would be displayed for 1 seconds before the next one is displayed. The cycle repeats after the last frame in sequence is shown.
 
-
-    Design Note:
-    To make a texture image appear for an unequal (longer) amount of time (compared to other frames), repeat that frame more than once in the sequence.
-
+>Design Note:
+>To make a texture image appear for an unequal (longer) amount of time (compared to other frames), repeat that frame more than once in the sequence.
 
 ### `animClampMap <frequency> <texture1> … <texture16>`
 
@@ -452,51 +449,26 @@ This command allows level designers to play a cinematic sequence on any kind of 
 
 Specifies a set of files to use as a cube map texture for environment mapping and reflections. A base name of “env/test” would first look for files “env/test_px.tga”, “env/test_nx.tga”, “env/test_py.tga”, “env/test_ny.tga”, “env/test_nx.tga”, “env/test_ny.tga” (the Renderman naming convention) , then for “env/test_rt.tga”, “env/test_lf.tga”, “env/test_bk.tga”, “env/test_ft.tga”, “env/test_up.tga”, “env/test_dn.tga” to use as the right / left / front / back / up / down sides.
 
-
-    Design Notes:
-
-        Cube map textures must be square (64x64, 128x128, 256x256, and so on) and all 2D images that form a cube map must have equal dimensions. It is possible to quickly create cube map textures from within the qfusion engine using the console command "envshot".
-        You can use as many cube maps as you want in a level, but keep in mind that they take up 6 times the memory resources that a normal texture takes. Not all video cards support cube mapping, so it's a good idea to create a good 2D texture that will be used as a fall back if cube mapping is not available on the user's computer.
-        This command requires GL_ARB_texture_cube_map extension, so it is recommended to check if it is present via “if\endif” commands.
-
-
-### `normalMap [$heightMap bumpScale] <normalPath/normalName> <$noimage\diffuseName>`
-
-Indicates that this is a normal mapping stage. Normal mapping is used to produce realistic lighting effects on game objects.
-
-    [$heightMap bumpScale] two optional parameters indicating that you provide your normalmap in a form of a heightmap. bumpScale tells the engine how “bumpy” the resulting normalmap should look.
-    <$noimage\diffuseName> $noimage as the final diffuse map stage it tells the engine to skip it (you’ll just see the result of dot3 bumpmapping with no colors and no texture). diffuseName parameter points to a diffuse texture.
-
-
-    Design Notes:
-
-        This keyword is deprecated in favor of 'material'. Backwards compatibility via GLSL is kept though. If you specify $heightmap you should also provide the bumpScale.
-        This command requires GL_ARB_texture_env_dot3 extension, so it is recommended to check if it is present via “if\endif” commands.
-        This keyword would probably not be used by a level designer.
-
+>Design Notes:
+>Cube map textures must be square (64x64, 128x128, 256x256, and so on) and all 2D images that form a cube map must have equal dimensions. It is possible to quickly create cube map textures from within the qfusion engine using the console command "envshot".
+>You can use as many cube maps as you want in a level, but keep in mind that they take up 6 times the memory resources that a normal texture takes. Not all video cards support cube mapping, so it's a good idea to create a good 2D texture that will be used as a fall back if cube mapping is not available on the user's computer.
 
 ### `material [$rgb|$alpha|$left|$right] diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]`
 
 Materials are used to define a deluxemap/dot3 shader stage. Any numeric value after diffusemap (texture) defines bumpscale - the "bumpyness" of heightmap. If no bumpmap has been specified, the engine will attempt to load the default images (with _bump and _gloss suffixes). material textures/walls/stupid_wall.tga loads textures/walls/stupid_wall_bump as heightmap with default bumpscale (or loads textures/walls/stupid_wall_norm as normalmap), textures/walls/stupid_wall_gloss as glossmap and either textures/walls/stupid_wall_decal or textures/walls_stupid_wall_add as decalmap.
 Materials are effectively shader metapasses: they also include additive dlights pass and optional modulative diffuse pass for world surfaces. A material stage also automatically sets noModulativeDlights to true for its parent shader.
 
-
-    Design Notes:
-
-        Glossmaps are not required for materials to work properly, but heightmaps/normalmaps are.
-        If one specifies both decalmap and rgbgen or alphagen for a material pass, the later will be applied to the decalmap only.
-        Decalmaps with no alpha channel use additive blending (equivalent of blendfunc gl_one gl_one), otherwise alpha blending is used.
-
+Design Notes:
+> - Glossmaps are not required for materials to work properly, but heightmaps/normalmaps are.
+> - If one specifies both decalmap and rgbgen or alphagen for a material pass, the later will be applied to the decalmap only.
+> - Decalmaps with no alpha channel use additive blending (equivalent of blendfunc gl_one gl_one), otherwise alpha blending is used.
 
 ### `distortion dudvmap [normalmap]`
 
 Distortion pass is a special rendering stage that's similar to portals and mirrors. It renders the surrounding geometry into two textures (front plane and back plane) and may be possibly used for creating water ripples, refraction and relfection effects. dudvmap is an image describing the post-rendering deformations applied to geometry on the back plane. normalmap, on the other hand, may be optionally used to create Fresnel effect when the angle between the viewer and the surface of the object affects the amount of light that is reflected and refracted. Reflectiveness of the distortion pass is controlled via alphagen. I.e. 'alphagen const 1.0' creates a perfect reflective surface, 'alphagen const 0' creates a perfect refractive surface, 'alphagen wave' makes the distortion surface change its reflection/refraction properties dynamically.
 
-
-    Design Notes:
-
-        The stage currently requires 'portal' keyword declaration in the shader or alternatively 'sort portal'.
-
+> Design Notes:
+> The stage currently requires 'portal' keyword declaration in the shader or alternatively 'sort portal'.
 
 ## Blend Functions
 
@@ -603,32 +575,23 @@ Colors are generated multiplying the constant value with the specified waveform.
 
 Colors are grabbed from the entity’s modulate field. This is used for things like explosions.
 
-
-    Design Note:
-
-        This keyword would probably not be used by a level designer.
-
+>Design Note:
+>This keyword would probably not be used by a level designer.
 
 ### rgbGen oneMinusEntity
 
 Colors are grabbed from 1.0 minus the entity’s modulate field.
 
-
-    Design Note:
-
-        This keyword would probably not be used by a level designer.
+>Design Note:
+>This keyword would probably not be used by a level designer.
 
 
 ### rgbGen vertex
 
 Colors are filled in directly by the data from the map or model files.
 
-
-    Design Note:
-
-        rgbGen vertex should be used when you want the RGB values to be computed
-        for a static model (i.e. mapobject) in the world using precomputed static lighting from Q3BSP.
-        This would be used on things like the gargoyles, the portal frame, skulls, and other decorative models put into the world.
+>Design Note:
+>rgbGen vertex should be used when you want the RGB values to be computed for a static model (i.e. mapobject) in the world using precomputed static lighting from Q3BSP. This would be used on things like the gargoyles, the portal frame, skulls, and other decorative models put into the world.
 
 ### rgbgen exactVertex
 
@@ -638,21 +601,15 @@ Colors are filled in directly by the data from the map or model files. No overbr
 
 Same as rgbGen vertex, but inverted.
 
-
-    Design Note:
-
-        This keyword would probably not be used by a level designer.
-
+>Design Note:
+>This keyword would probably not be used by a level designer.
 
 ### rgbGen lightingDiffuse
 
 Colors are computed using a standard diffuse lighting equation. It uses the vertex normals to illuminate the object correctly.
 
-
-    Design Note:
-
-        rgbGen lightingDiffuse is used when you want the RGB values to be computed for a dynamic model (i.e. non-map object) in the world using regular in-game lighting. For example, you would specify on shaders for items, characters, weapons, etc.
-
+>Design Note:
+> rgbGen lightingDiffuse is used when you want the RGB values to be computed for a dynamic model (i.e. non-map object) in the world using regular in-game lighting. For example, you would specify on shaders for items, characters, weapons, etc.
 
 ### rgbGen lightingDiffuseOnly
 
@@ -735,23 +692,23 @@ Specifies how texture coordinates are generated and where they come from. Valid 
 
 Allows you to project a texture onto a surface in a fixed way, regardless of its orientation.
 
-    S coordinates correspond to the “x” coordinates on the texture itself.
-    T coordinates correspond to the “y” coordinates on the texture itself.
+S coordinates correspond to the “x” coordinates on the texture itself.
+T coordinates correspond to the “y” coordinates on the texture itself.
 
 The measurements are in game units.
 
+Example:
 
-    Example:
-
-        tcGen vector (0.01 0 0) (0 0.01 0) would project a texture with a repeat every 100 units across the X/Y plane.
-
+`tcGen vector (0.01 0 0) (0 0.01 0)` would project a texture with a repeat every 100 units across the X/Y plane.
 
 ### `tcMod <func> <…>`
 
 Specifies how texture coordinates are modified after they are generated. The valid functions for tcMod are rotate, scale, scroll, stretch and transform. Transform is a function generally reserved for use by programmers who suggest that designers leave it alone. When using multiple tcMod functions during a stage, place the scroll command last in order, because it performs a mod operation to save precision, and that can disturb other operations. Texture coordinates are modified in the order in which tcMods are specified. In other words, if you see:
 
+```
     tcMod scale 0.5 0.5
     tcMod scroll 1 1
+```
 
 Then the texture coordinates will be scaled then scrolled.
 
@@ -763,21 +720,15 @@ This keyword causes the texture coordinates to rotate. The value is expressed in
 
 Resizes (enlarges or shrinks) the texture coordinates by multiplying them against the given factors of <sScale> and <tScale>. The values “s” and “t” conform to the “x” and “y” values (respectively) as they are found in the original texture TGA. The values for sScale and tScale are NOT normalized. This means that a value greater than 1.0 will increase the size of the texture. A positive value less than one will reduce the texture to a fraction of its size and cause it to repeat within the same area as the original texture (Note: see clampMap for ways to control this).
 
-
-    Example:
-
-        tcMod scale 0.5 2 would cause the texture to repeat twice along its width, but expand to twice its height (in which case half of the texture would be seen in the same area as the original).
-
+Example:
+`tcMod scale 0.5 2` would cause the texture to repeat twice along its width, but expand to twice its height (in which case half of the texture would be seen in the same area as the original).
 
 ### `tcMod scroll <sSpeed> <tSpeed>`
 
 Scrolls the texture coordinates with the given speeds. The values “s” and “t” conform to the “x” and “y” values (respectively) as they are found in the original texture TGA. The scroll speed is measured in “textures” per second. A “texture” is the dimension of the texture being modified and includes any previous shader modifications to the original TGA). A negative s value would scroll the texture to the left. A negative t value would scroll the texture down.
 
-
-    Example:
-
-        tcMod scroll 0.5 -0.5 moves the texture down and right (relative to the TGA files original coordinates) at the rate of a half texture each second of travel.
-
+Example:
+`tcMod scroll 0.5 -0.5` moves the texture down and right (relative to the TGA files original coordinates) at the rate of a half texture each second of travel.
 
 This should be the LAST tcMod in a stage. Otherwise there may be popping or snapping visual effects in some shaders.
 
@@ -818,7 +769,7 @@ The parameters for this shader are defined as follows:
 
 ## `depthFunc <func>`
 
-This controls the depth comparison function used while rendering. The default is “lequal” (less than or equal to) where any surface that is at the same depth or closer of an existing surface is drawn. This is used for textures with transparency or translucency. Under some circumstances you may wish to use “equal”, e.g. for lightmapped grates that are alpha tested (it is also used for mirrors) or “gequal” (greater than or equal to).
+This controls the depth comparison function used while rendering. The default is `lequal` (less than or equal to) where any surface that is at the same depth or closer of an existing surface is drawn. This is used for textures with transparency or translucency. Under some circumstances you may wish to use `equal`, e.g. for lightmapped grates that are alpha tested (it is also used for mirrors) or `gequal` (greater than or equal to).
 
 ## depthWrite
 
@@ -834,8 +785,8 @@ When used in cojunction with a GLSL program, the final pixel color is converted 
 
 ## `alphaFunc <func>`
 
-Determines the alpha test function used when rendering this map. Valid values are GT0, LT128, and GE128. These correspond to “GREATER THAN 0”, “LESS THAN 128”, and “GREATER THAN OR EQUAL TO 128”. This function is used when determining if a pixel should be written to the framebuffer. For example, if GT0 is specified, the only the portions of the texture map with corresponding alpha values greater than zero will be written to the framebuffer. By default alpha testing is disabled.
-Both alpha testing and normal alpha blending can be used to get textures that have see-through parts. The difference is that alphaFunc is an all-or-nothing test, while blending smoothly blends between opaque and translucent at pixel edges. Alpha test can also be used with depthwrite, allowing other effects to be conditionally layered on top of just the opaque pixels by setting depthFunc to “equal”.
+Determines the alpha test function used when rendering this map. Valid values are `GT0`, `LT128`, and `GE128`. These correspond to "GREATER THAN 0", "LESS THAN 128", and "GREATER THAN OR EQUAL TO 128". This function is used when determining if a pixel should be written to the framebuffer. For example, if GT0 is specified, the only the portions of the texture map with corresponding alpha values greater than zero will be written to the framebuffer. By default alpha testing is disabled.
+Both alpha testing and normal alpha blending can be used to get textures that have see-through parts. The difference is that alphaFunc is an all-or-nothing test, while blending smoothly blends between opaque and translucent at pixel edges. Alpha test can also be used with depthwrite, allowing other effects to be conditionally layered on top of just the opaque pixels by setting depthFunc to `equal`.
 
 ## `skip [arg0] [arg1]...`
 
@@ -843,7 +794,7 @@ This command acts identically to the eponymous general shader command.
 
 # Notes on alpha channels
 
-To use some blend modes of alphaFunc, you must add an alpha channel to your texture files. Photoshop can do this. Paintshop Pro has the ability to make an alpha channel cannot work directly in to it. In Photoshop you want to set the type to Mask. Black has a value of 255. White has a value of 0. The darkness of a pixel’s alpha value determines the transparency of the corresponding RGB value in the game world. Darker means more transparent.
+To use some blend modes of alphaFunc, you must add an alpha channel to your texture files. Photoshop can do this. Paintshop Pro has the ability to make an alpha channel cannot work directly in to it. In Photoshop you want to set the type to Mask. Black has a value of 255. White has a value of 0. The darkness of a pixel's alpha value determines the transparency of the corresponding RGB value in the game world. Darker means more transparent.
 Care must be taken when reworking textures with alpha channels. Textures without alpha channels are saved as 24 bit images while textures with alpha channels are saved as 32 bit. If you save them out as 24 bit, the alpha channel is erased. Note: Adobe Photoshop will prompt you to save as 32, 24 or 16 bit. Choose wisely. If you save a texture as 32 bit and you don’t actually have anything in the alpha channel, the engine may still be forced to use a lower quality texture format (when in 16 bit rendering) than if you had saved it as 24 bit.
 To create a texture that has “open” areas, make those areas black in the alpha channel and make white the areas that are to be opaque. Using gray shades can create varying degrees of opacity/transparency.
 The alpha channel can also be used to merge a texture (including one that contains black) into another image so that the merged art appears to be and opaque decal on a solid surface (unaffected by the surface it appears to sit on), without actually using an alpha function.
@@ -851,7 +802,7 @@ In a like manner, the alpha channel can be used to blend the textures more evenl
 
 # More examples
 
-    Example: material (world surface)
+Example: material (world surface)
 
 ```
 textures/bump/metal1
