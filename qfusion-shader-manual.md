@@ -114,9 +114,10 @@ Specifies how to use the surface as a sky, including an optional far box (stars,
     nearbox: specified as farbox, to be alpha blended on top of the clouds. This has not been tested in a long time, so it probably doesn't actually work. Set to "-" to ignore.
 
 Design Notes:
+> If you are making a map where the sky is seen by looking up most of the time, use a lower cloudheight value. Under those circumstances the tighter curve looks more dynamic. If you are making a map where the sky is seen by looking out windows most of the time or has a map area that is open to the sky on one or more sides, use a higher height to make the clouds seem more natural. Be aware that the skybox does not wrap around the entire world. The "floor" or bottom face of the skybox is not drawn by the game. If a player in the game can see that face, they will see the "hall of mirrors" effect.
 
-    If you are making a map where the sky is seen by looking up most of the time, use a lower cloudheight value. Under those circumstances the tighter curve looks more dynamic. If you are making a map where the sky is seen by looking out windows most of the time or has a map area that is open to the sky on one or more sides, use a higher height to make the clouds seem more natural. Be aware that the skybox does not wrap around the entire world. The "floor" or bottom face of the skybox is not drawn by the game. If a player in the game can see that face, they will see the "hall of mirrors" effect.
-    Example: sky script
+Example: sky script
+
 ```
 textures/skies/xtoxicsky_dm9
 {
@@ -159,9 +160,9 @@ Removes the back or "inside" of a polygon from being drawn in the world.
 ### cull disable, cull none
 
 Neither side of the polygon is removed. Both sides are drawn in the game. Very useful for making panels or barriers that have no depth, such as grates, screens, metal wire fences and so on and for liquid volumes that the player can see from within. Also used for energy fields, sprites, and weapon effects (e.g.; plasma).
-Design Note:
 
-    For things like grates and screens, put the texture with the cull none property on one face only. On the other faces, use a non-drawing texture.
+Design Note:
+> For things like grates and screens, put the texture with the cull none property on one face only. On the other faces, use a non-drawing texture.
 
 ## deformVertexes
 
