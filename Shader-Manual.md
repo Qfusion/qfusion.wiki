@@ -82,7 +82,7 @@ Many of the shader functions use waveforms to modulate measurements over time. W
  - `triangle`: Triangle is a wave with a sharp ascent and a sharp decay, ranging from 0 to 1. It will make a choppy looking wave forms.
  - `square`: a square wave simply switches from –1 to 1 with no in-between.
  - `sawtooth`: in the sawtooth wave, the ascent is like a triangle wave from 0 to 1, but the decay cuts off sharply back to 0.
- - `inversesawtooth`: this is the reverse of the sawtooth … instant ascent to the peak value (1), then a triangle wave descent to the valley value (0). The phase on this goes from 1.0 to 0.0 instead of 0.0 to 1.0. This wave is particularly useful for additive cross-fades.
+ - `inversesawtooth`: this is the reverse of the sawtooth ... instant ascent to the peak value (1), then a triangle wave descent to the valley value (0). The phase on this goes from 1.0 to 0.0 instead of 0.0 to 1.0. This wave is particularly useful for additive cross-fades.
  - `noise`: randomly generated function, ranging from –1 to 1. It's not likely to be continuous.
 
 Waveforms all have the following properties:
@@ -94,7 +94,7 @@ Waveforms all have the following properties:
 
 ### Distanceramp function
 
-To be added.
+- `distanceramp <min> <max> <mindist> <maxdist> `: generates smooth clamped values based on the distance from the viewer to the surface.
 
 # General shader keywords
 
