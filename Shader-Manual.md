@@ -408,10 +408,14 @@ A stage can specify a texture map, a color function, an alpha function, a textur
 
 Specifies the source texture map (a 24 or 32-bit TGA file) used for this stage. The texture may or may not contain alpha channel information. Keywords $rgb and $alpha are optional and may be used to extract the specified color range from the input texture: the $rgb keyword takes red, green and blue components from the texture and ignores the alpha; $alpha has an opposite meaning. The special keywords $lightmap, $whiteimage, $particleimage, $dlight may be substituted in lieu of an actual texture map name. In those cases, the texture named in the first line of the shader becomes the texture that supplies the light mapping data for the process.
 
- - `$lightmap` This is the overall lightmap for the game world. It is calculated during the Q3MAP process. It is the initial color data found in the framebuffer. Note: due to the use of overbright bits in light calculation, the keyword rgbGen identity must accompany all $lightmap instructions.
- - `$whiteimage` This is used for specular lighting on models. This is is a white image generated internally by the game. This image can be used in lieu of $lightmap or an actual texture map if, for example, you wish for the vertex colors to come through unaltered.
- - `$particleimage` This is a name for internally computed image used for particles (always the same).
- - `$portalmap/$mirrormap` An instruction indicating that contents of a portal have to be rendered to a texture. After that, this texture may be used as a regular shader image.
+- `$lightmap` This is the overall lightmap for the game world. It is calculated during the Q3MAP process. It is the initial color data found in the framebuffer. Note: due to the use of overbright bits in light calculation, the keyword rgbGen identity must accompany all $lightmap instructions.
+- `$whiteimage` This is used for specular lighting on models. This is is a white image generated internally by the game. This image can be used in lieu of $lightmap or an actual texture map if, for example, you wish for the vertex colors to come through unaltered.
+- `$blackimage` This is is a black image generated internally by the game. 
+- `$greyimage` This is is a grey image generated internally by the game. 
+- `$blankbumpimage` This is is the default normalmap image generated internally by the game. 
+- `$coronaimage`
+- `$particleimage` This is a name for internally computed image used for particles (always the same).
+- `$portalmap/$mirrormap` An instruction indicating that contents of a portal have to be rendered to a texture. After that, this texture may be used as a regular shader image.
 
 ### `clampMap <texturePath/textureName>`
 
