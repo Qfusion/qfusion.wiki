@@ -273,7 +273,10 @@ The value here can be either a numerical value or one of the keywords in the fol
 - `portal` (1): this surface is a portal, it draws over every other shader seen inside the portal, but before anything in the main view.
 - `sky` (2): typically, the sky is the farthest surface in the game world. Drawing this after other opaque surfaces can be an optimization on some cards. This currently has the wrong value for this purpose, so it doesn't do much of anything.
 - `opaque` (3): this surface is opaque (rarely needed since this is the default with no blendfunc).
+- `decal` (4): this surface is layered just above another opaque surface.
+- `alphatest` (5)
 - `banner` (6): transparent, but very close to walls.
+- `fog` (7)
 - `underwater` (8): draw behind normal transparent surfaces.
 - `additive` (9): normal transparent surface (default for shaders with blendfuncs).
 - `nearest` (16): this shader should always sort closest to the viewer, e.g. muzzle flashes and blend blobs.
