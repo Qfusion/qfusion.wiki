@@ -141,6 +141,8 @@ textures/skies/xtoxicsky_dm9
 }
 ```
 
+## `skylightparams <color> <dir>`
+
 ## `cull <side>`
 
 Every surface of a polygon has two sides, a front and a back. Typically, we only see the front or "out" side. For example, a solid block you only show the front side. In many applications we see both. For example, in water, you can see both front and a back. The same is true for things like grates and screens.
@@ -276,6 +278,8 @@ The value here can be either a numerical value or one of the keywords in the fol
 
 ## `glossExponent`
 
+## `glossIntensity`
+
 ## `if [!] <operand1> [<operator1 value1> <logic op [!] <opd1> [opr2 val2]>...]`
 
 Use this keyword when you want to skip other globally defined keywords or passes based on the operands’ values. Generally it must be used when you have a shader stage that requires a specific hardware extension like GL_ARB_texture_cube_map.
@@ -374,6 +378,15 @@ models/weapon_hits/bullet/hit_bullet2
 ```
 
 In the example above only the second shader will be nopicmipped.
+
+## `softparticle`
+
+## `entitymergable`
+
+Allowing sprite surfaces from multiple entities to be merged into one batch. This is a savings for smoke puffs and blood, but can't be used for anything where the shader calcs (not the surface function) reference the entity color or scroll.
+
+>Design Note:
+>This keyword would probably not be used by a level designer.
 
 # Q3MAP specific shader keywords
 
