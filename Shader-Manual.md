@@ -799,7 +799,7 @@ textures/sfx/portal_sfx
         alphaGen const 0.5
         tcmod scroll 0.04 0
         depthWrite
-        }
+    }
     endif
 
     if ! GLSL
