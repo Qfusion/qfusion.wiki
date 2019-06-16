@@ -315,7 +315,7 @@ This keyword marks the end of the if block. This makes nested if blocks possible
 This is keyword indicates that the remaining part of the shader text should be reused from a different shader, matching the given name. Arguments passed to the template are then used to replace the placeholders in the template. Arguments containing whitespaces should be double quoted.
 For example, consider this template:
 
-* Example: simple shader template with placeholders*
+*Example: simple shader template with placeholders*
 
 ```
 weapon_Hit_Template
@@ -338,8 +338,7 @@ models/weapon_hits/bullet/hit_bullet
 
 The resulting shader is identical to the one below:
 
-
-* Example: processed shader template *
+*Example: processed shader template*
 
 ```
 models/weapon_hits/bullet/hit_bullet
