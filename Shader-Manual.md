@@ -117,26 +117,27 @@ Specifies how to use the surface as a sky, including an optional far box (stars,
 ```
 textures/skies/xtoxicsky_dm9
 {
-qer_editorimage textures/skies/toxicsky.tga
-surfaceparm noimpact
-surfaceparm nolightmap
-q3map_globaltexture
-q3map_lightsubdivide 256
-q3map_surfacelight 400
-surfaceparm sky
-q3map_sun       1 1 0.5 150     30 60
-skyparms full 512 -
-{
-map textures/skies/inteldimclouds.tga
-tcMod scroll 0.1 0.1
-tcMod scale 3 2
-}
-{
-map textures/skies/intelredclouds.tga
-blendFunc add
-tcMod scroll 0.05 0.05
-tcMod scale 3 3
-}
+    qer_editorimage textures/skies/toxicsky.tga
+    surfaceparm noimpact
+    surfaceparm nolightmap
+    q3map_globaltexture
+    q3map_lightsubdivide 256
+    q3map_surfacelight 400
+    surfaceparm sky
+    q3map_sun       1 1 0.5 150     30 60
+    skyparms full 512 -
+
+    {
+        map textures/skies/inteldimclouds.tga
+        tcMod scroll 0.1 0.1
+        tcMod scale 3 2
+    }
+    {
+        map textures/skies/intelredclouds.tga
+        blendFunc add
+        tcMod scroll 0.05 0.05
+        tcMod scale 3 3
+    }
 }
 ```
 
@@ -306,19 +307,19 @@ For example, consider this template:
 ```
 weapon_Hit_Template
 {
-nopicmip
-cull none
-{
-map models/weapon_hits/$1/$2.tga
-rgbgen entity
-alphagen entity
-blendfunc GL_SRC_ALPHA GL_ONE
-}
+    nopicmip
+    cull none
+    {
+        map models/weapon_hits/$1/$2.tga
+        rgbgen entity
+        alphagen entity
+        blendfunc GL_SRC_ALPHA GL_ONE
+    }
 }
 
 models/weapon_hits/bullet/hit_bullet
 {
-template weapon_Hit_Template bullet hit_bullet
+    template weapon_Hit_Template bullet hit_bullet
 }
 ```
 
@@ -329,14 +330,14 @@ The resulting shader is identical to the one below:
 ```
 models/weapon_hits/bullet/hit_bullet
 {
-nopicmip
-cull none
-{
-map models/weapon_hits/bullet/hit_bullet.tga
-rgbgen entity
-alphagen entity
-blendfunc GL_SRC_ALPHA GL_ONE
-}
+    nopicmip
+    cull none
+    {
+        map models/weapon_hits/bullet/hit_bullet.tga
+        rgbgen entity
+        alphagen entity
+        blendfunc GL_SRC_ALPHA GL_ONE
+    } 
 }
 ```
 
@@ -351,24 +352,24 @@ This keyword indicates to the renderer that the rest of the line should be ignor
 ```
 weapon_Hit_Template
 {
-$3
-cull none
-{
-map models/weapon_hits/$1/$2.tga
-rgbgen entity
-alphagen entity
-blendfunc GL_SRC_ALPHA GL_ONE
-}
+    $3
+    cull none
+    {
+        map models/weapon_hits/$1/$2.tga
+        rgbgen entity
+        alphagen entity
+        blendfunc GL_SRC_ALPHA GL_ONE
+    }
 }
 
 models/weapon_hits/bullet/hit_bullet
 {
-template weapon_Hit_Template bullet hit_bullet skip
+    template weapon_Hit_Template bullet hit_bullet skip
 }
 
 models/weapon_hits/bullet/hit_bullet2
 {
-template weapon_Hit_Template bullet hit_bullet nopicmip
+    template weapon_Hit_Template bullet hit_bullet nopicmip
 }
 ```
 
@@ -557,7 +558,6 @@ Colors are grabbed from 1.0 minus the entity’s modulate field.
 
 >Design Note:
 >This keyword would probably not be used by a level designer.
-
 
 ### `rgbGen vertex`
 
@@ -773,11 +773,11 @@ In a like manner, the alpha channel can be used to blend the textures more evenl
 ```
 textures/bump/metal1
 {
-qer_editorimage textures/bump/metal1.jpg
+    qer_editorimage textures/bump/metal1.jpg
 
-{
-material textures/bump/metal1.jpg
-}
+    {
+        material textures/bump/metal1.jpg
+    }
 
 }
 ```
@@ -787,38 +787,38 @@ material textures/bump/metal1.jpg
 ```
 textures/sfx/portal_sfx
 {
-portal
-surfaceparm nolightmap
-surfaceparm nomarks
-cull none
+    portal
+    surfaceparm nolightmap
+    surfaceparm nomarks
+    cull none
 
-if portalMaps
-if GLSL
-{
-distortion textures/blx_wtest3/dudv_map.jpg
-alphaGen const 0.5
-tcmod scroll 0.04 0
-depthWrite
-}
-endif
+    if portalMaps
+    if GLSL
+    {
+        distortion textures/blx_wtest3/dudv_map.jpg
+        alphaGen const 0.5
+        tcmod scroll 0.04 0
+        depthWrite
+        }
+    endif
 
-if ! GLSL
-{
-map $portalmap
-blendfunc blend
-alphagen const 0.5
-tcmod scroll 0.04 0
-depthWrite
-}
-endif
-endif
+    if ! GLSL
+    {
+        map $portalmap
+        blendfunc blend
+        alphagen const 0.5
+        tcmod scroll 0.04 0
+        depthWrite
+    }
+    endif
+    endif
 
-if ! PortalMaps
-deformVertexes wave 100 sin 0 2 0 .5
+    if ! PortalMaps
+    deformVertexes wave 100 sin 0 2 0 .5
 
-{
-...
-}
-endif
+    {
+        ...
+    }
+    endif
 }
 ```
