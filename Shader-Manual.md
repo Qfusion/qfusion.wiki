@@ -250,6 +250,10 @@ This implies nopicmip, but also prevents the generation of any lower resolution 
 
 Disables bilinear and trilinear filtering modes for the shader.
 
+## `smallestMipmapSize <value>`
+
+Prevents the generation of any resolution mipmaps lower than *value*.
+
 ## `polygonOffset`
 
 Surfaces rendered with the polygonOffset keyword are rendered slightly off the polygon's surface. This is typically used for wall markings and "decals". The distance between the offset and the polygon is fixed. It is not a variable.
