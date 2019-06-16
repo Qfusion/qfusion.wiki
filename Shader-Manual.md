@@ -465,7 +465,7 @@ Specifies a set of files to use as a cube map texture for environment mapping an
 
 Same as `cubemap` but the generated texture coordinates are not reflected.
 
-### `material [$rgb|$alpha|$left|$right] diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]`
+### `material diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]`
 
 Materials are used to define a deluxemap/dot3 shader stage. Any numeric value after diffusemap (texture) defines bumpscale - the "bumpyness" of heightmap. If no bumpmap has been specified, the engine will attempt to load the default images (with _bump and _gloss suffixes). `material textures/walls/stupid_wall.tga` loads textures/walls/stupid_wall_bump as heightmap with default bumpscale (or loads textures/walls/stupid_wall_norm as normalmap), textures/walls/stupid_wall_gloss as glossmap and either textures/walls/stupid_wall_decal or textures/walls_stupid_wall_add as decalmap.
 
