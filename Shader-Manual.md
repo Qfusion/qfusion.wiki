@@ -338,6 +338,7 @@ models/weapon_hits/bullet/hit_bullet
 
 The resulting shader is identical to the one below:
 
+
 * Example: processed shader template *
 
 ```
