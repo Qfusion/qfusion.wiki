@@ -143,6 +143,8 @@ textures/skies/xtoxicsky_dm9
 
 ## `skylightparams <color> <dir>`
 
+Specifies color and normalized direction for the realtime sky light.
+
 ## `cull <side>`
 
 Every surface of a polygon has two sides, a front and a back. Typically, we only see the front or "out" side. For example, a solid block you only show the front side. In many applications we see both. For example, in water, you can see both front and a back. The same is true for things like grates and screens.
