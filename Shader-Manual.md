@@ -15,11 +15,11 @@ A shader file consists of a series of surface attribute and rendering instructio
 ```
 textures/liquids/lava
 {
-deformVertexes wave sin 0 3 0 0.1
-tessSize 64
-{
-map textures/common/lava.tga
-}
+    deformVertexes wave sin 0 3 0 0.1
+    tessSize 64
+    {
+        map textures/common/lava.tga
+    }
 }
 ```
 
