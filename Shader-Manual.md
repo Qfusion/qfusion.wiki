@@ -452,6 +452,10 @@ Specifies a set of files to use as a cube map texture for environment mapping an
 >Cube map textures must be square (64x64, 128x128, 256x256, and so on) and all 2D images that form a cube map must have equal dimensions. It is possible to quickly create cube map textures from within the qfusion engine using the console command "envshot".
 >You can use as many cube maps as you want in a level, but keep in mind that they take up 6 times the memory resources that a normal texture takes. Not all video cards support cube mapping, so it's a good idea to create a good 2D texture that will be used as a fall back if cube mapping is not available on the user's computer.
 
+### `surroundmap <basePath/baseName>`
+
+Same as `cubemap` but the generated texture coordinates are not reflected.
+
 ### `material [$rgb|$alpha|$left|$right] diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]`
 
 Materials are used to define a deluxemap/dot3 shader stage. Any numeric value after diffusemap (texture) defines bumpscale - the "bumpyness" of heightmap. If no bumpmap has been specified, the engine will attempt to load the default images (with _bump and _gloss suffixes). `material textures/walls/stupid_wall.tga` loads textures/walls/stupid_wall_bump as heightmap with default bumpscale (or loads textures/walls/stupid_wall_norm as normalmap), textures/walls/stupid_wall_gloss as glossmap and either textures/walls/stupid_wall_decal or textures/walls_stupid_wall_add as decalmap.
