@@ -248,3 +248,15 @@ There is a "hacky" implementation of map scripts. AngelScripts are loaded from "
 * void Map_PosTthink() - function which will be called after all world entities have had their think functions called and physics run for this frame
 
 Note that the implementation is somewhat hacky due to angelwrap API limitations and may not work correctly in 100% cases.
+
+# 9. Map-imported realtime lights
+The following keys and values are supported for "light" entities in the realtime lighting mode:
+
+* origin - X Y Z
+* color or _color - R G B
+* light or _light - radius
+* style - lightstyle
+* _cubemap - path to the cubemap filter
+* angles - Euler angles
+* _noshadow - set to 1 to disable realtime shadows for the light
+* _rtflags - bitmask, if specified, the light will be ignored in realtime lighting mode unless the second bit is set to 1, meaning (_rtflags & 2 == 2)
