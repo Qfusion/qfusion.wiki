@@ -5,12 +5,12 @@ Add your Unix user to the [docker group](https://docs.docker.com/installation/ub
 
 Clone qfusion git repository
 ```
-git clone https://github.com/Picmip/qfusion.git
+git clone https://github.com/Qfusion/qfusion.git
 cd qfusion
 git submodule update --init --recursive
 ```
 
-Create Unix user for our buildbot on the host machine:
+Create Unix user for the buildbot on the host machine:
 ```
 sudo groupadd -g 1066 buildbot
 sudo useradd -u 1066 -g 1066 -r -m buildbot
@@ -39,19 +39,9 @@ Linux x86_64
 docker build -t warsow/qfusion-x86_64:latest -f platforms/docker/x86_64/Dockerfile .
 ```
 
-Linux x86
-```
-docker build -t warsow/qfusion-x86:latest -f platforms/docker/x86/Dockerfile .
-```
-
 Windows x86_64
 ```
 docker build -t warsow/qfusion-win32_x86_64:latest -f platforms/docker/win32_x86_64/Dockerfile .
-```
-
-Windows x86
-```
-docker build -t warsow/qfusion-win32_x86:latest -f platforms/docker/win32_x86/Dockerfile .
 ```
 
 ## 3. Compilation
@@ -61,17 +51,7 @@ Linux x86_64
 docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-x86_64:latest /bin/bash -c "make && make tar_gz"
 ```
 
-Linux x86
-```
-docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-x86:latest /bin/bash -c "make && make tar_gz"
-```
-
 Windows x86_64
 ```
 docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-win32_x86_64:latest /bin/bash -c "make && make tar_gz"
-```
-
-Windows x86
-```
-docker run --rm -i -t -v $HOME/qfusion/builds:/home/buildbot/tar_gz warsow/qfusion-win32_x86:latest /bin/bash -c "make && make tar_gz"
 ```
