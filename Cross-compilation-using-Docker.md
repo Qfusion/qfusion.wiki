@@ -36,12 +36,12 @@ The following commands are supposed to be run in qfusion git repository root.
 
 Linux x86_64
 ```
-docker build -t warsow/qfusion-x86_64:latest -f platforms/docker/x86_64/Dockerfile .
+docker build -t qfusion/qfusion-x86_64:latest -f platforms/docker/x86_64/Dockerfile .
 ```
 
 Windows x86_64
 ```
-docker build -t warsow/qfusion-win32_x86_64:latest -f platforms/docker/win32_x86_64/Dockerfile .
+docker build -t qfusion/qfusion-win32_x86_64:latest -f platforms/docker/win32_x86_64/Dockerfile .
 ```
 
 ## 3. Compilation
