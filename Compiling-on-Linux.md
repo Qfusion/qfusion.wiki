@@ -3,7 +3,7 @@
 ## 1.1. Install dependencies
 ```
 sudo apt-get update ; sudo apt-get install git gdebi-core;
-FILE=`mktemp`.deb; wget "https://github.com/Picmip/qfusion/raw/master/debian/qfusion-dev_0.4_all.deb" -qO $FILE && sudo gdebi $FILE; rm $FILE
+FILE=`mktemp`.deb; wget "https://github.com/Qfusion/qfusion/raw/master/debian/qfusion-dev_0.4_all.deb" -qO $FILE && sudo gdebi $FILE; rm $FILE
 ```
 
 ## 1.2. Clone git repository and generate the Makefile using CMake
