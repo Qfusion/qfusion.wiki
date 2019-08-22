@@ -9,7 +9,7 @@ The way of creating the spawn function for a new entity type from a gametype scr
 For example, to a new entity with classname "misc_custom" a spawn function would look like this:
 
 ```
-void misc_custom( cEntity @ent )
+void misc_custom( Entity @ent )
 {
     // Do the spawning
 }
@@ -26,7 +26,7 @@ These are the events you can create function callbacks for:
 Example of "misc_custom" entity thinking function:
 
 ```
-void misc_custom_think( cEntity @ent )
+void misc_custom_think( Entity @ent )
 {
     // Do the thinking
 }
@@ -39,7 +39,7 @@ void misc_custom_think( cEntity @ent )
 Example of "misc_custom" entity touch function:
 
 ```
-void misc_custom_touch( cEntity @ent, cEntity @other, const cVec3 @planeNormal, int surfFlags )
+void misc_custom_touch( Entity @ent, Entity @other, const cVec3 @planeNormal, int surfFlags )
 {
     // Apply the results of being touched
 }
@@ -52,7 +52,7 @@ void misc_custom_touch( cEntity @ent, cEntity @other, const cVec3 @planeNormal, 
 Example of "misc_custom" entity use function:
 
 ```
-void misc_custom_use( cEntity @ent, cEntity @other, cEntity @activator )
+void misc_custom_use( Entity @ent, Entity @other, Entity @activator )
 {
     // Execute the actions of being used
 }
@@ -65,7 +65,7 @@ void misc_custom_use( cEntity @ent, cEntity @other, cEntity @activator )
 Example of "misc_custom" entity pain function:
 
 ```
-void misc_custom_pain( cEntity @ent, cEntity @other, float kick, float damage )
+void misc_custom_pain( Entity @ent, Entity @other, float kick, float damage )
 {
     // Apply the results of being damaged
 }
@@ -78,7 +78,7 @@ void misc_custom_pain( cEntity @ent, cEntity @other, float kick, float damage )
 Example of "misc_custom" entity die function:
 
 ```
-void misc_custom_die( cEntity @ent, cEntity @inflicter, cEntity @attacker )
+void misc_custom_die( Entity @ent, Entity @inflicter, Entity @attacker )
 {
     // Apply the results of being killed
 }
@@ -91,7 +91,7 @@ void misc_custom_die( cEntity @ent, cEntity @inflicter, cEntity @attacker )
 Example of "misc_custom" entity die function:
 
 ```
-void misc_custom_stop( cEntity @ent )
+void misc_custom_stop( Entity @ent )
 {
     // Apply the results of having stop
 }
