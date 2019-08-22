@@ -6,7 +6,7 @@ This small tutorial is mirrored from [here](http://www.warsow.net/forum/thread/1
 
 This tutorial will show hot to assign models to entities, and more in particular, how to assign player models to different players. The use of a feature like this would more frequently be for making a class based gametype with so specific differences between players that is preferable to know which each player's class to the clarity of force models.
 
-There are 2 basic things to learn in this tutorial. How to disable force models for 1 gametype, and how to assign a model to a `cEntity` object. The first one is a simple as disabling the force models option in the gametype descriptor.
+There are 2 basic things to learn in this tutorial. How to disable force models for 1 gametype, and how to assign a model to a `Entity` object. The first one is a simple as disabling the force models option in the gametype descriptor.
 
 As this tutorial continues from the tutorial 1, I will be refering to the ca gametype, so to the file `basewsw/progs/gametypes/ca.as`.
 
@@ -28,23 +28,23 @@ So we can proceed into the step 2 of our task, assigning the player model we wan
 
 This time, we will create a function to update each client player model instead of adding our modification inside the respawn function (I'll explain why later). So, we open our gametype script file and find any space outside functions to create our own (I'm putting it the first after it says "LOCAL FUNCTIONS", right before `CA_SetUpWarmup`).
 
-We declare a function that takes as parameter a cClient class object reference and returns nothing, and, in this example, we call it `CA_UpdatePlayerModels`. Looks like this:
+We declare a function that takes as parameter a Client class object reference and returns nothing, and, in this example, we call it `CA_UpdatePlayerModels`. Looks like this:
 
 ```
-void CA_UpdatePlayerModels( cClient @client )
+void CA_UpdatePlayerModels( Client @client )
 {
 }
 ```
 
-The function asumes it will receive a valid reference to a `cClient` object, and will operate with it.
+The function asumes it will receive a valid reference to a `Client` object, and will operate with it.
 
-Assigning a model is made to `cEntity` objects using the method `cEntity::setupModel( &cString filePath )`. It wants the model file path relative to basewsw, and it does all the work for us.
+Assigning a model is made to `Entity` objects using the method `Entity::setupModel( &String filePath )`. It wants the model file path relative to basewsw, and it does all the work for us.
 
-All cClient objects can retrieve the `cEntity` object associated to the client by using the method `cEntity @cClient::getEnt()`. So we always have access to the client's entity and that's what we will use to assign the player model.
+All Client objects can retrieve the `Entity` object associated to the client by using the method `Entity @Client::getEnt()`. So we always have access to the client's entity and that's what we will use to assign the player model.
 
-There are a few things to consider, tho. The first is that when we are assigning a player model we don't have to set the full path to the actual model file, but to the directory where the model is located. When asigning not-player model we will have to set the path to the model file, including it.
+There are a few things to consider, tho. The first is that when we are assigning a player model we don't have to set the full path to the actual model file, but to the directory where the model is located. When assigning a player model to a non-player entity, we will have to set the path to the model file, including the filename.
 
-The second is that not all `cEntity` object types are able to display models of all types. For example, in our case, player models can only be displayed by cEntities of type `ET_PLAYER` or `ET_CORPSE`.
+The second is that not all `Entity` object types are able to display models of all types. For example, in our case, player models can only be displayed by Entities of type `ET_PLAYER` or `ET_CORPSE`.
 
 Setting up a entity with a md3 model would look like this:
 
@@ -60,12 +60,12 @@ ent.type = ET_PLAYER;
 ent.setupModel( "models/players/bigvic" );
 ```
 
-The `cEntity` type doesn't affect us at this tutorial, because the entity we receive from the internal code is already displaying a player model, so it is already of type `ET_PLAYER`.
+The `Entity` type doesn't affect us at this tutorial, because the entity we receive from the internal code is already displaying a player model, so it is already of type `ET_PLAYER`.
 
 So, for writting our function, we repeat what we learnt at tutorial 1 about finding the client class:
 
 ```
-void CA_UpdatePlayerModels( cClient @client )
+void CA_UpdatePlayerModels( Client @client )
 {
     int myPlayerClass = GENERIC_GetClientClass( client );
 
@@ -84,7 +84,7 @@ void CA_UpdatePlayerModels( cClient @client )
 And set a different player model for each of the classes.
 
 ```
-void CA_UpdatePlayerModels( cClient @client )
+void CA_UpdatePlayerModels( Client @client )
 {
     int myPlayerClass = GENERIC_GetClientClass( client );
 
@@ -106,7 +106,7 @@ void CA_UpdatePlayerModels( cClient @client )
 }
 ```
 
-That's it. We have a function that receives a `cClient` object and sets a different player model for each class. Now we just need to call our function so they are updated.
+That's it. We have a function that receives a `Client` object and sets a different player model for each class. Now we just need to call our function so they are updated.
 
 We did our changes for the player speeds at `GT_playerRespawn`, but in this case, doing them there would not be enough, because the player model of a client can not only be assigned at respawning by the internal code. The user could change his "model" cvar at any time and that would trigger a player model update at any give time.
 
@@ -120,7 +120,7 @@ void GT_ThinkRules()
     
     // print count of players alive and show class icon in the HUD
     
-    cTeam @team;
+    Team @team;
     int[] alive( GS_MAX_TEAMS );
     
     alive[TEAM_SPECTATOR] = 0;
@@ -143,7 +143,7 @@ void GT_ThinkRules()
     
     for ( int i = 0; i < maxClients; i++ )
     {
-        cClient @client = @G_GetClient( i );
+        Client @client = @G_GetClient( i );
 
         if ( match.getState() >= MATCH_STATE_POSTMATCH || match.getState() < MATCH_STATE_PLAYTIME )
         {
@@ -189,14 +189,14 @@ We are interested in updating the player models of all clients that are playing 
     
     for ( int i = 0; i < maxClients; i++ )
     {
-        cClient @client = @G_GetClient( i );
+        Client @client = @G_GetClient( i );
         
 // function code continues....
 ```
 
-That code already found for us the cClient object reference, so all we have to do is using it to call our function, BUT, we have to keep in mind that we want to change only the models to the clients who are playing, not to the spectators nor to the dead players in team cam. So what we do is calling our function only to those players who are not in ghost state.
+That code already found for us the Client object reference, so all we have to do is using it to call our function, BUT, we have to keep in mind that we want to change only the models to the clients who are playing, not to the spectators nor to the dead players in team cam. So what we do is calling our function only to those players who are not in ghost state.
 
-Ghost state is how we call a entity that isn't visible nor solid. So isn't interfering with the game physics nor visible to the players. Knowing if a entity is in ghost state can be made by calling the `cEntity` method `bool cEntity::isGhosting()`.
+Ghost state is how we call a entity that isn't visible nor solid. So isn't interfering with the game physics nor visible to the players. Knowing if a entity is in ghost state can be made by calling the `Entity` method `bool Entity::isGhosting()`.
 
 So we go and add our call only if that client isn't ghosting
 
@@ -208,7 +208,7 @@ So we go and add our call only if that client isn't ghosting
     
     for ( int i = 0; i < maxClients; i++ )
     {
-        cClient @client = @G_GetClient( i );
+        Client @client = @G_GetClient( i );
 
         if( client.getEnt().isGhosting() == false )
         {
@@ -245,7 +245,7 @@ Commands can be created by the scripts. This is the case of the "class" command.
 So in `GT_Command` the script handles the execution of user commands. In this case, the "class" command. Let's take a look at it:
 
 ```
-bool GT_Command( cClient @client, cString @cmdString, cString @argsString, int argc )
+bool GT_Command( Client @client, String @cmdString, String @argsString, int argc )
 {
     // drop command is always forwarded to the script, it doesn't need to be registered
     if ( cmdString == "drop" )
@@ -254,7 +254,7 @@ bool GT_Command( cClient @client, cString @cmdString, cString @argsString, int a
     // example of registered command
     else if ( cmdString == "gametype" )
     {
-        cString response = "";
+        String response = "";
 
         response += "";
         response += "Gametype " + gametype.getName() + " : " + gametype.getTitle() + "";
@@ -296,30 +296,30 @@ We can see 4 commands are handled there: "drop", "gametype", "gamemenu" and "cla
 
 As you see, what it does is calling a function of the generic classes manager. We will replace that function with our own. So we replace the function call `GENERIC_PlayerclassCommand( client, argsString );` with one we will call `CA_PlayerclassCommand( client, argsString );`. We call it `CA_` because we are working with the Clan Arena gametype script. The name you choose is up to you, of course.
 
-So we will now go creating our `CA_PlayerclassCommand` function. I did this just below the `CA_UpdatePlayerModels` we created in the first part of this tutorial. We wrote the function call using the same arguments of the generic function, they are: the cClient object from the client who is using the command, and the argument of the command as cString.
+So we will now go creating our `CA_PlayerclassCommand` function. I did this just below the `CA_UpdatePlayerModels` we created in the first part of this tutorial. We wrote the function call using the same arguments of the generic function, they are: the Client object from the client who is using the command, and the argument of the command as String.
 
 So we declare our new function:
 
 ```
-void CA_PlayerclassCommand( cClient @client, cString @argsString )
+void CA_PlayerclassCommand( Client @client, String @argsString )
 {
 }
 ```
 
 What we want to do in this function is to get the name of the player class in the command arguments and store it so it's used when the player is respawned. So the first thing we will need is a container for the classes names of all players.
 
-The simplest way is declaring an array of cString objects with the lenght of sv_maxclients. Just like this:
+The simplest way is declaring an array of String objects with the lenght of sv_maxclients. Just like this:
 
 ```
-cString[] latchedPlayerClasses( maxClients );
+String[] latchedPlayerClasses( maxClients );
 ```
 
 And, since we want this information to remain in there all the time, and not only while the function is called, we place that declaration outside of any function call. I've myself put it right above the `CA_PlayerclassCommand` function declaration.
 
 ```
-cString[] latchedPlayerClasses( maxClients ); // latched class of each player
+String[] latchedPlayerClasses( maxClients ); // latched class of each player
 
-void CA_PlayerclassCommand( cClient @client, cString @argsString )
+void CA_PlayerclassCommand( Client @client, String @argsString )
 {
 }
 ```
@@ -327,11 +327,11 @@ void CA_PlayerclassCommand( cClient @client, cString @argsString )
 So we have, a function which is called to store the player class name when the class command is used, and the containers where to store them. Let's just do it:
 
 ```
-cString[] latchedPlayerClasses( maxClients ); // latched class of each player
+String[] latchedPlayerClasses( maxClients ); // latched class of each player
 
-void CA_PlayerclassCommand( cClient @client, cString @argsString )
+void CA_PlayerclassCommand( Client @client, String @argsString )
 {
-    cString token = argsString.getToken( 0 );
+    String token = argsString.getToken( 0 );
 
     latchedPlayerClasses[ client.playerNum() ] = token;
 
@@ -341,9 +341,9 @@ void CA_PlayerclassCommand( cClient @client, cString @argsString )
 
 The first line in that function is declaring a new string called token. It uses it to extract the first word from the arguments string. Imagine that the user instead of typing "class grunt" in the console, he typed "class grunt oh yeah". The arguments string would be "grunt oh yeah", and comparing it against the player class name "grunt" will produce a false result.
 
-So it extracts the "grunt" from "grunt oh yeah" by calling the `cString` method `cString::getToken( int index )`. Index being the position of the word we want to extract. We want the first one, so we use 0.
+So it extracts the "grunt" from "grunt oh yeah" by calling the `String` method `String::getToken( int index )`. Index being the position of the word we want to extract. We want the first one, so we use 0.
 
-After that, we store the word contained in token in the cString objects array, indexed in the position of the client who has used the command. This corresponds to: `latchedPlayerClasses[ client.playerNum() ] = token`. If you don't know what an array is, this is the right time to stop and google it. I'm sorry but I won't go into explaining what arrays are. This is basic programing knowledge and should be easy to figure it out.
+After that, we store the word contained in token in the String objects array, indexed in the position of the client who has used the command. This corresponds to: `latchedPlayerClasses[ client.playerNum() ] = token`. If you don't know what an array is, this is the right time to stop and google it. I'm sorry but I won't go into explaining what arrays are. This is basic programing knowledge and should be easy to figure it out.
 
 And finally we send a print message to the client letting him know his command has reached its objective.
 
@@ -352,11 +352,11 @@ The basic functionality of the function is done. But, what if the client doesn't
 > **Notice:** `cPlayerClassInfos` is an array of player class objects declared at generic/playerclasses.as and containing the information that defines each class
 
 ```
-cString[] latchedPlayerClasses( maxClients ); // latched class of each player
+String[] latchedPlayerClasses( maxClients ); // latched class of each player
 
-void CA_PlayerclassCommand( cClient @client, cString @argsString )
+void CA_PlayerclassCommand( Client @client, String @argsString )
 {
-    cString token = argsString.getToken( 0 );
+    String token = argsString.getToken( 0 );
 
     // Check all classes information and see if any
     // name matches the command argument.
@@ -382,11 +382,11 @@ void CA_PlayerclassCommand( cClient @client, cString @argsString )
 That's good. And what if the player is a spectator? We don't want spectators using this function! Since `TEAM_SPECTATOR` is the lowest value of all the teams, we make sure the client team is bigger than it.
 
 ```
-cString[] latchedPlayerClasses( maxClients ); // latched class of each player
+String[] latchedPlayerClasses( maxClients ); // latched class of each player
 
-void CA_PlayerclassCommand( cClient @client, cString @argsString )
+void CA_PlayerclassCommand( Client @client, String @argsString )
 {
-    cString token = argsString.getToken( 0 );
+    String token = argsString.getToken( 0 );
 
     // the player has to be in a team to select a class
     if ( client.getEnt().team < TEAM_PLAYERS )
@@ -421,11 +421,11 @@ That's better.
 As a last refinement, during warmup the players can change class instantly at any time, so there's no need to delay the command, so, when being in warmup (or waiting for other players) we just call the generic function and ignore ours.
 
 ```
-cString[] latchedPlayerClasses( maxClients ); // latched class of each player
+String[] latchedPlayerClasses( maxClients ); // latched class of each player
 
-void CA_PlayerclassCommand( cClient @client, cString @argsString )
+void CA_PlayerclassCommand( Client @client, String @argsString )
 {
-    cString token = argsString.getToken( 0 );
+    String token = argsString.getToken( 0 );
 
     // during warmup the player will be instantly respawned
     // so the generic function does a fine job already
@@ -467,10 +467,10 @@ And that's it. Our function is completed. It can be safely used to store the pla
 
 So let's go using it.
 
-We're going to create another function to update the latched player class when respawning. I did it right above the one we just created, and called it `CA_UpdatePlayerClass`. It takes as argument a cClient object corresponding to the player who is being respawned. Declaration looks like this:
+We're going to create another function to update the latched player class when respawning. I did it right above the one we just created, and called it `CA_UpdatePlayerClass`. It takes as argument a Client object corresponding to the player who is being respawned. Declaration looks like this:
 
 ```
-void CA_UpdatePlayerClass( cClient @client )
+void CA_UpdatePlayerClass( Client @client )
 {
 }
 ```
@@ -478,21 +478,21 @@ void CA_UpdatePlayerClass( cClient @client )
 What we're doing here is quite simple. We take the client, find if it has a `latchedPlayerClass` name waiting, and if it has any we apply the class change and delete the `latchedPlayerClass` name. Step by Step:
 
 ```
-void CA_UpdatePlayerClass( cClient @client )
+void CA_UpdatePlayerClass( Client @client )
 {
-    cString className;
+    String className;
 
     // make a copy of the one in the latched array
     className = latchedPlayerClasses[ client.playerNum() ];
 }
 ```
 
-As the comment says, it copies the content of the `cString` array at player's position into the just declared `cString className`. Notice that it doesn't check if there's any content or not, it just simply copies whatever there is. This is not really important, but I just want to make clear it can be empty. We do the copying for emptying the content of the array position soon so we can forget about it. We do clear the content so the class change is not called again the next respawn.
+As the comment says, it copies the content of the `String` array at player's position into the just declared `String className`. Notice that it doesn't check if there's any content or not, it just simply copies whatever there is. This is not really important, but I just want to make clear it can be empty. We do the copying for emptying the content of the array position soon so we can forget about it. We do clear the content so the class change is not called again the next respawn.
 
 ```
-void CA_UpdatePlayerClass( cClient @client )
+void CA_UpdatePlayerClass( Client @client )
 {
-    cString className;
+    String className;
 
     // make a copy of the one in the latched array
     className = latchedPlayerClasses[ client.playerNum() ];
@@ -508,9 +508,9 @@ void CA_UpdatePlayerClass( cClient @client )
 And the last thing missing in the function is calling the generic player classes manager to assign the class to that client.
 
 ```
-void CA_UpdatePlayerClass( cClient @client )
+void CA_UpdatePlayerClass( Client @client )
 {
-    cString className;
+    String className;
 
     // make a copy of the one in the latched array
     className = latchedPlayerClasses[ client.playerNum() ];
@@ -529,7 +529,7 @@ void CA_UpdatePlayerClass( cClient @client )
 The function for updating classes at respawning is completed. Only thing we have to do now is calling it. So we move to `GT_playerRespawn` and we add a call to `CA_UpdatePlayerClass` right after checking the player is not a ghost.
 
 ```
-void GT_playerRespawn( cEntity @ent, int old_team, int new_team )
+void GT_playerRespawn( Entity @ent, int old_team, int new_team )
 {
     if ( old_team != new_team )
     {
@@ -551,4 +551,4 @@ void GT_playerRespawn( cEntity @ent, int old_team, int new_team )
     // function code continues...
 ```
 
-Mission acomplished. The troubles caused by the player class being updated before respawning are now solved. You can go testing it yourself.
+Mission accomplished. The troubles caused by the player class being updated before respawning are now solved. You can go testing it yourself.
