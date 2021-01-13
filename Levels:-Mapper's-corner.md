@@ -36,7 +36,7 @@ These are the actual effect names for them:
 ## 3.1. Quake3 style shaders
 Theses are the classic shaders found in Quake3 that define how a textures looks in the game. The should not be confused with the much more recent GPU based fragment and vertext shaders, even though qfusion has recently included a way to render these directly on the GPU also (which gives a nice speed boost). The original [q3map3 shader manual can be found here](http://q3map2.everyonelookbusy.net/shader_manual/).
 ### 3.1.1. qfusion Q3 style shader manual
-[Link to the full qfusion q3 style shader manual](https://github.com/Qfusion/qfusion/wiki/qfusion-shader-manual)
+[Link to the full qfusion q3 style shader manual](https://github.com/Qfusion/qfusion/wiki/Shader-Manual)
 ## 3.2. GPU fragment and vertex shaders
 The preferred high level GPU shader language in qfusion is [GLSL](http://en.wikipedia.org/wiki/GLSL), specifically the OpenGL 2.0 ES subset. qfusion allows for loading these directly from your hard-drive (instead of embedding them in the engine code) which should allow for relative easy editing in theory. As this is a brand new feature there are no additional details available at the time of writing this
 _Please add any information you might have on working with GLSL shaders in qfusion_
