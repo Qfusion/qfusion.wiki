@@ -9,6 +9,6 @@ In CMake GUI, set the source code folder to the `source` folder in the repositor
 Then press Configure, select your Visual Studio version, choose "Use default native compilers", click Finish and then press Generate.
 
 # Build the binaries
-Open `qfusion.sln` in the destination folder in Visual Studio, select the configuration (Debug or Release) and press F7 to build.
+Open `qfusion.sln` in the destination folder in Visual Studio, select the configuration (Debug or Release) and press Ctrl+Shift+B to build.
 
 After building, you can get the binaries in the `build` folder in `source`.
